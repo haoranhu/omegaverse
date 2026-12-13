@@ -59,7 +59,7 @@ export function SiteHeader({ route, config }: { route: Route; config: SiteConfig
           })}
         </nav>
 
-        <Link href="/#tool" className="ss-header-cta">
+        <Link href="/#abo-quiz" className="ss-header-cta">
           {t.quizLabel}
         </Link>
 
@@ -82,7 +82,7 @@ export function SiteHeader({ route, config }: { route: Route; config: SiteConfig
                 </Link>
               );
             })}
-            <Link href="/#tool" className="ss-menu-link ss-menu-link-accent">
+            <Link href="/#abo-quiz" className="ss-menu-link ss-menu-link-accent">
               {t.quizLabel}
             </Link>
           </nav>

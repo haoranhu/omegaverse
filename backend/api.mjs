@@ -1,6 +1,4 @@
 // The site's own API. Routes (read_plan("backend-contract.md")):
-//   POST /api/readings          cloud character reading (metered, needs a key)
-//   GET  /api/readings/status   one reading's status
 //   GET  /api/pay/plan          the caller's plan + the tiers for sale
 //   GET  /api/pay/status        keys bound / mode / project / products
 //   GET  /api/pay/checkout      Stripe Checkout for one tier
@@ -530,81 +528,6 @@ async function portal(request, env) {
   return new Response(null, { status: 302, headers: { Location: result.body.url, "cache-control": "no-store" } });
 }
 
-// ---------- readings ----------
-
-const READING_PROMPT = `你是一位熟悉 Omegaverse（ABO 设定）同人写作的中文写手。根据给出的等级、信息素与关系线，写一份可以直接放进人设稿的解读。只写 SFW 内容，不写露骨情节。`;
-
-function readingBrief(answers, result) {
-  return `等级：${result?.tier ?? ""}
-信息素：${(result?.scents ?? []).join("、") || "未定"}
-匹配：${result?.match ?? "未定"}
-作答要点：${JSON.stringify(answers).slice(0, 1200)}`;
-}
-
-async function createReading(request, env) {
-  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
-  const user = await currentUser(request, env);
-  if (!user) return json({ ok: false, error: "sign_in_required" }, 401);
-  const state = await planState(env, user);
-  if (state.remaining <= 0) return json({ ok: false, error: "no_credits", remaining: 0, tier: state.tier }, 402);
-  const apiKey = env.LLM_API_KEY || "";
-  let body = {};
-  try { body = await request.json(); } catch { return json({ ok: false, error: "bad_request" }, 400); }
-  const answers = body.answers ?? null;
-  const result = body.result ?? null;
-  if (!answers || !result) return json({ ok: false, error: "bad_request" }, 400);
-  const readingId = newId("r");
-  const plan = planById(state.tier);
-  const studio = (state.tier || "").startsWith("studio");
-  await env.DB.prepare(
-    "insert into shipsite_readings (id, user_id, email, answers, result, status, created_at, updated_at) values (?,?,?,?,?,'queued',?,?)",
-  ).bind(readingId, user.id, user.email, JSON.stringify(answers).slice(0, 8000), JSON.stringify(result).slice(0, 4000), nowIso(), nowIso()).run();
-  if (!apiKey) {
-    await env.DB.prepare("update shipsite_readings set status = 'failed', error = 'api_key_missing', updated_at = ? where id = ?").bind(nowIso(), readingId).run();
-    return json({ ok: false, error: "api_key_missing", reading_id: readingId }, 503);
-  }
-  try {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: READING_PROMPT }] },
-        contents: [{ role: "user", parts: [{ text: readingBrief(answers, result) }] }],
-        generationConfig: { temperature: 0.9, maxOutputTokens: studio ? 3000 : 1800 },
-      }),
-    });
-    const data = await response.json().catch(() => ({}));
-    const text = (data?.candidates?.[0]?.content?.parts ?? []).map((part) => part.text ?? "").join("").trim();
-    if (!response.ok || !text) {
-      await env.DB.prepare("update shipsite_readings set status = 'failed', error = ?, updated_at = ? where id = ?")
-        .bind(`upstream_${response.status}`, nowIso(), readingId).run();
-      return json({ ok: false, error: "generation_failed", reading_id: readingId }, 502);
-    }
-    await env.DB.prepare("update shipsite_readings set status = 'complete', reading = ?, updated_at = ? where id = ?")
-      .bind(text, nowIso(), readingId).run();
-    if (!plan || plan.billing_period === "none") {
-      // a credit-pack reading spends one bought credit
-      await env.DB.prepare("update shipsite_credits set units = units - 1 where user_id = ? and units > 0 and id = (select id from shipsite_credits where user_id = ? and units > 0 limit 1)")
-        .bind(user.id, user.id).run();
-    }
-    return json({ ok: true, reading_id: readingId, status: "complete", reading: text });
-  } catch (error) {
-    await env.DB.prepare("update shipsite_readings set status = 'failed', error = 'network', updated_at = ? where id = ?").bind(nowIso(), readingId).run();
-    return json({ ok: false, error: "generation_failed", reading_id: readingId }, 502);
-  }
-}
-
-async function readingStatus(request, env) {
-  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
-  const user = await currentUser(request, env);
-  if (!user) return json({ ok: false, error: "sign_in_required" }, 401);
-  const id = new URL(request.url).searchParams.get("id") || "";
-  const row = await env.DB.prepare("select id, status, reading, error, created_at from shipsite_readings where id = ? and user_id = ?")
-    .bind(id, user.id).first();
-  if (!row) return json({ ok: false, error: "not_found" }, 404);
-  return json({ ok: true, reading_id: row.id, status: row.status, reading: row.reading ?? null, error: row.error ?? null, created_at: row.created_at });
-}
-
 // ---------- router ----------
 
 export async function handleApi(request, env) {
@@ -657,8 +580,6 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return webhook(request, env);
     if (path === "/api/pay/portal" && method === "GET") return portal(request, env);
-    if (path === "/api/readings" && method === "POST") return createReading(request, env);
-    if (path === "/api/readings/status" && method === "GET") return readingStatus(request, env);
     return json({ ok: false, error: "not_found" }, 404);
   } catch (error) {
     console.warn(`api-error:${path}: ${error?.stack ?? error?.message ?? error}`);

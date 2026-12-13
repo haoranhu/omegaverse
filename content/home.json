@@ -1,199 +1,368 @@
 {
-  "title": "Omegaverse测试：20 题中文 ABO 等级测验，免费出卡",
-  "description": "二十道中文情境题，四分钟算出你的 ABO 等级、信息素气味与匹配对象，并生成一张可保存的结果卡。免费、不用注册，答案只留在这台设备上。",
-  "h1": "omegaverse测试：四分钟拿到你的 ABO 等级结果卡",
-  "heroText": "二十道中文情境题，每道四选一，答完立刻得到一张结果卡：等级名、一句定义、三条特征、信息素气味、匹配对象和五条特质条。全程免费，不用注册，答案只留在这台设备上，大约四分钟。想知道自己的 ABO 等级，或者想给正在写的同人角色定个等级，从第一题开始就行。",
+  "title": "Omegaverse测试：二十道题测出你的ABO等级",
+  "description": "Omegaverse测试：答二十道中文情境题，四分钟得到你的ABO等级、一句定义、三条特征、信息素气味与匹配对象。免费、不用登录，全部在浏览器里算完。",
+  "h1": "Omegaverse测试：二十道题测出你的ABO等级",
+  "heroText": "选择「给自己测」或「给角色测」，依次答完二十道四选一的情境题，最后拿到等级名、一句定义、三条行为特征、信息素气味、匹配对象和各维度分数条。免费，不用登录，大约四分钟答完，所有计分都在你的浏览器里完成，答案不会离开这台设备。分数条怎么算的，下面「二十道题怎么走到结果」讲了一遍。",
   "ctas": [
     {
       "label": "开始答题",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "先看看结果卡长什么样",
-      "href": "/#result-explained",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "四分钟是怎么算出来的",
-      "body": "二十道题每题四个选项，每个选项在你选中的一瞬间就把分数加到固定计分表里的某个等级头上；20 题里有 3 题是气味题，它们决定你的信息素。",
+      "title": "二十道题怎么走到结果",
+      "body": "先选测自己还是测角色，然后一题一题往下答，每题四个选项，没有对错，只有你更接近哪一种反应。",
       "steps": [
         {
-          "title": "答题",
-          "body": "题面都是中文情境：包场聚会里你先注意谁、屋子里进来一个陌生的气味你会怎么反应。没有正确答案，按第一反应选最快。"
+          "title": "选题型",
+          "body": "「给自己测」按你本人的第一反应选；「给角色测」按你写的角色会怎么做选，结果直接能用进人物小传。"
         },
         {
-          "title": "计分",
-          "body": "七个等级各有一条累计分数，你把二十题选完，分数最高的那个就是你的结果；出现同分时按固定次序裁决，同一组答案永远得到同一个等级。"
+          "title": "二十道情境题",
+          "body": "题目写成具体场景：出了事谁先开口、陌生的气味靠近时谁先皱眉、谁记得所有人的茶。四选一，手机上点选即可。"
         },
         {
-          "title": "定气味",
-          "body": "三道气味题的选项会进入该等级绑定的词表，合并出 1–2 种气味，例如冷杉与雨后石阶、蜂蜜与烤面包。"
+          "title": "七个等级加权",
+          "body": "每个选项都会给等级加分，二十题累加后，总分最高的等级就是结果。平手时按固定次序判定，所以同一套答案永远得到同一个结果。"
         },
         {
-          "title": "出卡",
-          "body": "结果在本机用画布直接画成图片，可以导出 PNG，也可以调起手机的系统分享。"
+          "title": "拿到结果卡",
+          "body": "结果页给出等级名、一句定义、三条行为特征、信息素气味与匹配对象，另有各维度分数条。你可以在浏览器里把它导出成 PNG 结果卡，直接存到相册。"
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/scenario-party.png",
+        "alt": "一群年轻人在聚会上围坐交谈的场景",
+        "caption": "情境题写的就是这种场面：人多、气味杂，看谁先站出来。",
+        "credit": "cottonbro studio via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/group-of-young-people-at-a-party-drinking-from-red-plastic-cups-10578433/"
+      }
     },
     {
       "id": "result-explained",
-      "title": "结果卡上有七样东西",
-      "body": "卡片不是只给你一个词：等级、定义、特征、气味、匹配对象和特质条排在同一张图上，可以截图发出去，也可以存下来给正在写的角色当设定。",
+      "title": "结果卡上的七样东西",
+      "body": "结果卡不是一句标签，它把一个等级拆成能读、能用的几块，方便你写进同人，也方便和朋友比对。",
       "items": [
         {
           "title": "等级名",
-          "body": "从 Alpha、Beta、Omega 到 Enigma、Delta、Gamma、Sigma 七个等级中的一个。"
+          "body": "Alpha、Beta、Omega 是三个经典等级，也是大部分同人只用的这三种；Delta、Gamma、Sigma、Enigma 是后来加进去的扩展等级，各家设定写法不一。"
         },
         {
           "title": "一句定义",
-          "body": "用一句话说清这个等级在同人设定里通常是什么位置。"
+          "body": "用一句话说明这个等级在群体里主要干什么：Alpha 是天生的领队，护群、拿主意；Omega 是情感中心、筑巢的人；Beta 是稳住中间、被广泛信任的调停者。"
         },
         {
-          "title": "三条特征",
-          "body": "行为上的三个具体表现，而不是形容词堆叠。"
+          "title": "三条行为特征",
+          "body": "从你选得最重的几个选项里取，写得像剧情里能演出来的动作，而不是形容词堆叠。"
         },
         {
-          "title": "信息素",
-          "body": "由气味题与等级词表合成的 1–2 种气味。"
+          "title": "信息素气味",
+          "body": "每个等级配一种气味写法，例如木调、柑橘或雪松一类。气味是同人里读者最爱比的部分，也是最容易被改写成个人设定的部分。"
         },
         {
           "title": "匹配对象",
-          "body": "这个等级在设定里最常见的搭配对象。"
+          "body": "结果会给出这个等级最常被写成一对的等级，比如 Omega 常与 Alpha 配对。它描述的是常见写法，不是对你的建议。"
         },
         {
-          "title": "五条特质条",
-          "body": "把这次答题在该维度上的累计分数画成条形，看得到强弱的差别。"
+          "title": "分数条",
+          "body": "七个等级各有自己的得分条，你能看出第二名离你有多近。很多人结果落在两个等级之间。"
         }
-      ]
+      ],
+      "table": {
+        "caption": "七个等级的常用写法（按同人常见排序，作者们写法不一）",
+        "columns": [
+          "等级",
+          "位置",
+          "常见角色定位",
+          "出处"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Enigma",
+              "第 0 位",
+              "稀有、难读，在现代同人用法里排在 Alpha 之上",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-enigma",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Alpha",
+              "第 1 位",
+              "天生的领队，护群、拿主意，出事时也被先怪罪",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-alpha",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Delta",
+              "第 2 位",
+              "领地意识强的二把手，照着计划执行的那一个",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-delta",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Beta",
+              "第 3 位",
+              "稳稳的中间层，调停者，情绪平稳、被广泛信任",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-beta",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Gamma",
+              "第 4 位",
+              "温和、偏向 Omega 的那一类",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-gamma",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Omega",
+              "第 5 位",
+              "情感中心，筑巢的人，记得住每个人喜欢什么",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-omega",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Sigma",
+              "旁支（挨着 Omega）",
+              "独立强势的 Omega，不为谁筑巢，会和 Alpha 正面顶",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-sigma",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          }
+        ],
+        "lastCheckedAt": "2026-12-13"
+      }
     },
     {
       "id": "limits",
       "title": "它是什么，不是什么",
-      "body": "这是一个娱乐性质的自我归类测验，[中文维基的 ABO 世界观条目](https://zh.wikipedia.org/wiki/ABO%E4%B8%96%E7%95%8C%E8%A7%82)和[英文维基的 Omegaverse 条目](https://en.wikipedia.org/wiki/Omegaverse)都写明了同一件事：设定随作者而变，没有统一权威。所以结果不会断言你是什么人，只告诉你在这套题面下落在哪个等级。",
+      "body": "这是一个同人设定里的自我归类游戏：读起来像你、或者像你写的那个角色，就有意思；它不判断任何真实的人。",
       "items": [
         {
-          "title": "不做心理或医学判断",
-          "body": "结果不是诊断，也不能用来判断性格健康状况。想评估情绪或心理状态，请找专业人员。"
+          "title": "不是心理或医学评估",
+          "body": "结果不描述你的健康，也不做人际建议。需要专业判断时，请找相应的人。"
         },
         {
-          "title": "不给人群比例",
-          "body": "本站不说「多少比例的人是 Omega」这类话，那类数字没有据可依。"
+          "title": "不给人群占比",
+          "body": "本站不会告诉你「多少比例的人是某个等级」。等级属于虚构设定，谁也没在统计一个虚构世界的人口。"
         },
         {
-          "title": "和任何品牌无关",
-          "body": "本站是独立站点，与提到的作品、作者、出版商都没有关联，也没有得到授权。"
+          "title": "各圈写法不一样",
+          "body": "很多同人只写 Alpha、Beta、Omega 三种，有的加入 Delta、Gamma、Sigma、Enigma，有的干脆跳过等级。同一个名字在不同圈子里定义会变，以你正在读的那篇为准。"
+        },
+        {
+          "title": "本站免费，不设付费墙",
+          "body": "测验、结果卡和 PNG 导出全部免费，没有账号也没有订阅，[定价说明](/pricing/)写着同样的三句话。广告只在结果卡之后与正文之后出现，答题区旁边没有。"
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "免费的部分到底要不要付费？",
-      "answer": "不用。二十道题、七个等级、气味、结果卡导出 PNG、系统分享全部在这台设备上完成，不要求注册，也不扣云端解读的次数。本站收费的只有另外一件事：让云端模型把你的结果写成成文的角色解读，按次计费。"
+      "question": "Omegaverse测试是什么？",
+      "answer": "它是一套二十道中文情境题，用来在同人设定里给自己或自己写的角色定一个 ABO 等级。答完你会得到等级名、一句定义、三条行为特征、信息素气味、匹配对象和分数条，可以导出 PNG 结果卡。"
     },
     {
-      "question": "能给小说里的角色单独测一次吗？",
-      "answer": "可以，而且这正是很多作者用法：按角色的性格和反应答题，拿到该角色自己的等级、信息素和匹配对象。每次答题是独立的一次，之前的结果不会混进来。"
+      "question": "ABO 里的 Alpha 到底指什么？",
+      "answer": "在同人设定里，Alpha 排在第 1 位，是天然的领队：护着群体、替大家拿主意，出了事也最先被怪罪。常见变体有软 Alpha 和独行 Alpha。它是虚构设定里的角色类型，不是对真实性格或健康的判断。参考[这份公开的等级对照表](https://theomegaversequiz.com/omegaverse-hierarchy)。"
     },
     {
-      "question": "气味题选完以后能改吗？",
-      "answer": "不能单独回头改。气味由三题的选择与本等级的绑定词表合成，所以想换气味就从头再来一遍，四分钟一趟。"
+      "question": "Alpha 和 Omega 在设定里怎么配对？",
+      "answer": "同人里最常见的写法是 Omega 与 Alpha 配成一对：一方筑巢、感受强烈，一方护群、负责拿主意。也有把 Beta 写成稳定中间地带、或者故意写反套路的作品；本站的结果卡只写出最常见的搭配，不改你喜欢的圈子。"
     },
     {
-      "question": "为什么同一套答案每次结果都一样？",
-      "answer": "计分表是固定写下来的，同分也有固定次序裁决，没有随机成分。你在同一台设备上重答一遍，得到的等级、气味和特质条完全一致。"
+      "question": "信息素和匹配对象是什么关系？",
+      "answer": "信息素是每个等级配的一种气味写法，同人里常用来写吸引力；匹配对象是常见被写成一对的等级。两者都是写法约定，不是对你的恋爱建议。"
     },
     {
-      "question": "怎么看更多等级解释？",
-      "answer": "本站的等级释义与气味对照还在准备中，上线后会从首页和结果卡页面链过去。现阶段卡片上的那句定义和三条特征就是完整的说明。想催某个等级先出、或者要补哪个气味，可以[到联系页写一句](/contact/)。"
+      "question": "气味是怎么定下来的？",
+      "answer": "每个等级在结果卡上对应一种固定的气味写法，不随答题内容随机变化。这样两个人拿到同一个等级时，气味也一样，比对起来不会各说各话。"
     },
     {
-      "question": "云端解读是什么，和免费结果有什么不同？",
-      "answer": "免费那一层给的是卡上的数字与标签，写不出成段的文字。云端解读让一台更强的云端模型把同样的结果扩写成一整段角色解读和一段 SFW 情景片段，适合直接粘进草稿。各档每月给多少次、单价多少，写在[付费与方案](/pricing/)里。"
+      "question": "结果会不会上传？需要注册吗？",
+      "answer": "不会上传，也不需要注册。计分和结果卡导出都在你的浏览器里完成，答案不离开这台设备。站点怎么处理数据的细节写在[隐私说明](/privacy/)里。"
+    },
+    {
+      "question": "手机能用吗？能测我写的角色吗？",
+      "answer": "手机和平板都能答，题目是四选一，点一下就行。测角色时按角色会怎么反应选，不要按你自己选；一批角色可以逐个测，把结果卡存下来并排看。"
+    },
+    {
+      "question": "两个等级分数一样怎么办？",
+      "answer": "同分时按固定次序判定，所以同样的答案每次得到同样的结果。结果页的分数条会显示第二名离你多近。"
+    },
+    {
+      "question": "结果和某个等级说明对不上，怎么办？",
+      "answer": "把题号、你选的那一项和你期望的等级写进[联系页](/contact/)的表单，我们能照同样的计分复现一遍。等级说明本身有争议的，也欢迎一并指出你参考的那个圈子。"
+    },
+    {
+      "question": "结果准吗？",
+      "answer": "它测的是这套同人设定里的归类，不是你的真实人格。同人圈本来就没有统一标准，不同圈子对同一个等级的定义会不一样，把它当成写角色、跟同好比对着玩的工具更合适。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://site.example/#website",
-        "name": "Omegaverse测试",
-        "url": "https://site.example/",
-        "inLanguage": "zh-CN"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://site.example/#app",
-        "name": "Omegaverse测试",
-        "url": "https://site.example/",
-        "applicationCategory": "EntertainmentApplication",
-        "operatingSystem": "Any modern browser",
-        "inLanguage": "zh-CN",
-        "description": "二十道中文情境题，四选一，按固定计分表得出七个 ABO 等级之一，再合成 1–2 种信息素气味，在本机画出一张可导出的结果卡。",
-        "isAccessibleForFree": true,
-        "publisher": {
-          "@id": "https://site.example/#website"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://site.example/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "免费的部分到底要不要付费？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不用。二十道题、七个等级、气味、结果卡导出 PNG、系统分享全部在这台设备上完成，不要求注册，也不扣云端解读的次数。本站收费的只有另外一件事：让云端模型把你的结果写成成文的角色解读，按次计费。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "能给小说里的角色单独测一次吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "可以，而且这正是很多作者用法：按角色的性格和反应答题，拿到该角色自己的等级、信息素和匹配对象。每次答题是独立的一次，之前的结果不会混进来。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "气味题选完以后能改吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不能单独回头改。气味由三题的选择与本等级的绑定词表合成，所以想换气味就从头再来一遍，四分钟一趟。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "为什么同一套答案每次结果都一样？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "计分表是固定写下来的，同分也有固定次序裁决，没有随机成分。你在同一台设备上重答一遍，得到的等级、气味和特质条完全一致。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "怎么看更多等级解释？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "本站的等级释义与气味对照还在准备中，上线后会从首页和结果卡页面链过去。现阶段卡片上的那句定义和三条特征就是完整的说明。想催某个等级先出、或者要补哪个气味，可以到联系页写一句。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "云端解读是什么，和免费结果有什么不同？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "免费那一层给的是卡上的数字与标签，写不出成段的文字。云端解读让一台更强的云端模型把同样的结果扩写成一整段角色解读和一段 SFW 情景片段，适合直接粘进草稿。各档每月给多少次、单价多少，写在付费与方案里。"
-            }
+    "@type": "SoftwareApplication",
+    "name": "Omegaverse测试",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "网页浏览器",
+    "inLanguage": "zh-CN",
+    "url": "https://site.example/",
+    "description": "二十道中文情境题，在同人设定里给自己或作者笔下的角色定一个 ABO 等级，输出等级、定义、行为特征、信息素气味、匹配对象与分数条。",
+    "featureList": [
+      "二十道四选一情境题",
+      "七个等级加权计分",
+      "给自己测或给角色测",
+      "浏览器内导出 PNG 结果卡"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CNY"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Omegaverse测试"
+    },
+    "mainEntity": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Omegaverse测试是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它是一套二十道中文情境题，用来在同人设定里给自己或自己写的角色定一个 ABO 等级。答完你会得到等级名、一句定义、三条行为特征、信息素气味、匹配对象和分数条，可以导出 PNG 结果卡。"
           }
-        ]
-      }
-    ]
+        },
+        {
+          "@type": "Question",
+          "name": "ABO 里的 Alpha 到底指什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在同人设定里，Alpha 排在第 1 位，是天然的领队：护着群体、替大家拿主意，出了事也最先被怪罪。常见变体有软 Alpha 和独行 Alpha。它是虚构设定里的角色类型，不是对真实性格或健康的判断。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Alpha 和 Omega 在设定里怎么配对？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "同人里最常见的写法是 Omega 与 Alpha 配成一对：一方筑巢、感受强烈，一方护群、负责拿主意。也有把 Beta 写成稳定中间地带、或者故意写反套路的作品；本站的结果卡只写出最常见的搭配，不改你喜欢的圈子。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "信息素和匹配对象是什么关系？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "信息素是每个等级配的一种气味写法，同人里常用来写吸引力；匹配对象是常见被写成一对的等级。两者都是写法约定，不是对你的恋爱建议。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "气味是怎么定下来的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每个等级在结果卡上对应一种固定的气味写法，不随答题内容随机变化。这样两个人拿到同一个等级时，气味也一样，比对起来不会各说各话。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "结果会不会上传？需要注册吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会上传，也不需要注册。计分和结果卡导出都在你的浏览器里完成，答案不离开这台设备。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手机能用吗？能测我写的角色吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "手机和平板都能答，题目是四选一，点一下就行。测角色时按角色会怎么反应选，不要按你自己选；一批角色可以逐个测，把结果卡存下来并排看。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "两个等级分数一样怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "同分时按固定次序判定，所以同样的答案每次得到同样的结果。结果页的分数条会显示第二名离你多近。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "结果和某个等级说明对不上，怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "把题号、你选的那一项和你期望的等级写进联系页的表单，我们能照同样的计分复现一遍。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "结果准吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它测的是这套同人设定里的归类，不是你的真实人格。同人圈本来就没有统一标准，不同圈子对同一个等级的定义会不一样，把它当成写角色、跟同好比对着玩的工具更合适。"
+          }
+        }
+      ]
+    }
   }
 }

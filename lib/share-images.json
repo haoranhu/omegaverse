@@ -1,1 +1,8 @@
-{}
+{
+  "/images/scenario-party.png": {
+    "src": "/images/derived/share/scenario-party.86ff655b.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "86ff655b4762872b08254c77efe3f6e9b8ff5bc4040e82d6fb3064cf08000912"
+  }
+}

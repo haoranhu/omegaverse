@@ -21,6 +21,12 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a7bd4502-d1d-omegaverse.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a7bd4502-d1d"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "omegaverse-db"
+database_id = "b084e613-3a13-455c-bfad-de7d42e37bc2"
 
 [env.preview]
 name = "omegaverse-preview"
@@ -41,6 +47,12 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a7bd4502-d1d-omegaverse.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_a7bd4502-d1d"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "omegaverse-db"
+database_id = "b084e613-3a13-455c-bfad-de7d42e37bc2"
 
 [env.production]
 name = "omegaverse"
@@ -61,3 +73,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a7bd4502-d1d-omegaverse.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a7bd4502-d1d"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "omegaverse-db"
+database_id = "b084e613-3a13-455c-bfad-de7d42e37bc2"

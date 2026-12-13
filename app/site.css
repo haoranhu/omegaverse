@@ -379,7 +379,8 @@ p:last-child{margin-bottom:0}
 .ss-option-text{flex:1 1 auto;min-width:0}
 .ss-asking-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .ss-asking-note{margin:0;font-size:.82rem;color:var(--muted)}
-.ss-tool-panel .ss-primary{width:100%;min-height:52px;font-size:1.02rem}
+/* 主按钮是一颗按钮，不是一条横幅：宽度跟着文案走，不铺满面板整行。 */
+.ss-tool-panel .ss-primary{justify-self:start;width:auto;min-width:12rem;max-width:100%;min-height:52px;padding-inline:clamp(1.6rem,3vw,2.4rem);font-size:1.02rem}
 .ss-tool-panel .ss-primary[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 
 /* 结果：同一块面板翻成浅色结果卡 */

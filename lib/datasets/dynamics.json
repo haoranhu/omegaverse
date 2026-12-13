@@ -1,0 +1,122 @@
+{
+ "collection": "dynamics",
+ "observedAt": "2026-12-13T09:18:37.381Z",
+ "recordCount": 8,
+ "records": [
+  {
+   "name": "Alpha",
+   "fields": {
+    "rank": "1",
+    "core-three": "classic rank",
+    "role": "natural leader; protects the pack; makes the calls",
+    "decision-style": "the pack looks to the Alpha when something goes wrong",
+    "accountability": "blamed when the call was wrong",
+    "common-variations": "soft alphas; loner alphas",
+    "writing-note": "best-written ones are tired",
+    "pack-duty": "protecting a whole group is treated like a job",
+    "position": "top of many charts"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+  },
+  {
+   "name": "Beta",
+   "fields": {
+    "rank": "3",
+    "core-three": "classic rank",
+    "position": "between Delta and Gamma on the chart",
+    "role": "steady middle; mediator; emotionally even; widely trusted",
+    "key-traits": "mediator; emotionally even; widely trusted",
+    "social-function": "notices packmates avoiding each other and quietly arranges a dinner",
+    "writing-note": "competent without being the protagonist of every scene",
+    "stereotype": "Beta as boring is a meme, not a rule",
+    "appeal": "can be the most interesting person in the room because they are the only one not performing"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+  },
+  {
+   "name": "Omega",
+   "fields": {
+    "rank": "5",
+    "core-three": "classic rank",
+    "role": "emotional center; nest-maker",
+    "key-traits": "empathetic; builds the nest; holds the pack's emotional center",
+    "pack-function": "home and comfort; remembers everyone's tea order",
+    "value-role": "holds the pack's actual values together",
+    "conflict-role": "catches when the Alpha's plan hurts someone",
+    "best-match": "usually an Alpha",
+    "reader-appeal": "the pairing most readers came for"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+  },
+  {
+   "name": "Enigma",
+   "fields": {
+    "rank": "0",
+    "expanded-rank": "later fan addition",
+    "role": "rare presence above the usual order; hard to read; rarely led",
+    "position": "above Alpha in most modern fan usage",
+    "authority-source": "does not come from the pack structure",
+    "standardization": "least standardized rank",
+    "fandom-arrival": "arrived late in the fandom",
+    "narrative-use": "most stories that include one use it sparingly",
+    "comparison": "outside comparison with Alpha; not simply a stronger Alpha",
+    "readability": "unreadable"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+  },
+  {
+   "name": "Delta",
+   "fields": {
+    "rank": "2",
+    "expanded-rank": "later fan addition",
+    "role": "territorial second-in-command; enforcer who carries out the plan",
+    "position": "between Alpha and Beta",
+    "key-traits": "alpha-like; protective; territorial; not an Alpha",
+    "function": "carries out the plan rather than making it",
+    "threat-awareness": "takes a threat seriously before anyone else has noticed it",
+    "personality": "guarded; loyal in a specific rather than sweeping way",
+    "boundary-behavior": "quick to draw a line around a person or a place"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+  },
+  {
+   "name": "Gamma",
+   "fields": {
+    "rank": "4",
+    "expanded-rank": "later fan addition",
+    "role": "gentle and omega-leaning",
+    "position": "between Beta and Omega",
+    "key-traits": "gentle; omega-leaning; self-possessed",
+    "pheromone-response": "often written as unaffected by pheromones",
+    "scent-effect": "nobody's scent pulls them anywhere",
+    "pack-role": "useful neutral party",
+    "reader-appeal": "quiet reader favorite"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+  },
+  {
+   "name": "Sigma",
+   "fields": {
+    "rank": "branch",
+    "expanded-rank": "later fan addition",
+    "role": "dominant, independent Omega; nests for no one; challenges Alphas",
+    "position": "off-axis branch beside Omega",
+    "key-traits": "dominant; independent; spine of steel",
+    "alpha-relationship": "argues with an Alpha and wins",
+    "misreading": "not the internet sigma male lone-wolf thing",
+    "narrative-energy": "#EnemiesToLovers energy toward the Alpha they cannot stop sparring with",
+    "hierarchy-position": "sits on a branch rather than a rung"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+  },
+  {
+   "name": "Branch",
+   "fields": {
+    "designation": "Sigma",
+    "role": "A dominant, independent Omega; nests for no one, challenges Alphas",
+    "rarity-in-our-quiz": "About 11% of quiz results"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+  }
+ ]
+}

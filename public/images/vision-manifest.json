@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-13T09:18:27.990Z",
+  "assets": {
+    "/images/scenario-party.png": {
+      "path": "/images/scenario-party.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#885a49",
+        "#a1939a",
+        "#bfa6a9",
+        "#8c6659",
+        "#c79b86"
+      ],
+      "contentDescription": "A group of young people gathered indoors at night, holding red cups and a bottle, with warm string lights overhead and varied casual clothing.",
+      "subjectTags": [
+        "party",
+        "people",
+        "red-cups",
+        "night",
+        "gathering",
+        "warm-light"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-13T09:18:27.990Z",
+      "sourceEtag": "e2d0f4fb322653d221304330c2520f1a"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-13T09:18:27.990Z"
+  }
+}

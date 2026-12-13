@@ -1,0 +1,42 @@
+{
+ "collection": "scents",
+ "observedAt": "2026-12-13T09:58:22.174Z",
+ "recordCount": 5,
+ "records": [
+  {
+   "name": "Alpha scents",
+   "fields": {
+    "lean": "sharp and smoky"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/"
+  },
+  {
+   "name": "Omega scents",
+   "fields": {
+    "lean": "sweet and warm"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/"
+  },
+  {
+   "name": "Beta scents",
+   "fields": {
+    "lean": "clean and quiet"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/"
+  },
+  {
+   "name": "Cedarwood and Rain",
+   "fields": {
+    "example-of": "signature scent"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/"
+  },
+  {
+   "name": "Honey and Warm Bread",
+   "fields": {
+    "example-of": "signature scent"
+   },
+   "sourceUrl": "https://theomegaversequiz.com/"
+  }
+ ]
+}

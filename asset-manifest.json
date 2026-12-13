@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/scenario-party.png",
+    "/images/vision-manifest.json",
+    "/images/entities/plan-reader.svg",
+    "/images/entities/plan-author.svg",
+    "/images/entities/plan-pack.svg",
+    "/images/entities/cookie-quiz.svg",
+    "/images/entities/cookie-session.svg",
+    "/images/entities/cookie-checkout.svg"
+  ],
+  "missing": []
+}

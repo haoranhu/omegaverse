@@ -1,0 +1,16 @@
+{
+  "name": "Omegaverse测试",
+  "short_name": "Omegaverse测试",
+  "description": "二十道中文情境题，四选一，答完立刻拿到你的 ABO 等级、一句定义、三条特征、信息素与匹配对象，并生成可直接保存和分享的结果卡。全程在手机浏览器里完成。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#12302a",
+  "theme_color": "#12302a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

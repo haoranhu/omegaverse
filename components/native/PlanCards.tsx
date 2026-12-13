@@ -41,7 +41,7 @@ export function PlanCards({ t }: { t: UiStrings }) {
             <li>等级、1–2 种信息素、匹配对象</li>
             <li>导出 PNG、调起系统分享</li>
           </ul>
-          <Link href="/#abo-quiz" className="ss-plan-cta ss-plan-cta-secondary">
+          <Link href="/#tool" className="ss-plan-cta ss-plan-cta-secondary">
             免费做一遍
           </Link>
         </article>

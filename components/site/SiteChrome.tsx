@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteEvents } from "../SiteEvents";
@@ -23,12 +26,16 @@ function currentPath(route: Route): string {
 export function SiteHeader({ route, config }: { route: Route; config: SiteConfig }) {
   const t = uiStringsFor(config.language || "zh-CN");
   const nav = ((config.nav ?? []) as NavEntry[]).filter((entry) => labelOf(entry) && hrefOf(entry));
-  const now = currentPath(route);
+  const pathname = usePathname();
+  const now = currentPath({ ...route, path: pathname || route.path || "/" });
 
   return (
     <header className="ss-header">
       <div className="ss-header-inner">
         <Link href="/" className="ss-brand" aria-label={t.brandHomeLabel}>
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+          ) : (
           <span className="ss-brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" width="26" height="26" role="presentation" focusable="false">
               <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeWidth="1.6" />
@@ -36,6 +43,7 @@ export function SiteHeader({ route, config }: { route: Route; config: SiteConfig
               <path d="M4.5 16 H27.5" stroke="currentColor" strokeWidth="1.2" opacity="0.55" />
             </svg>
           </span>
+          )}
           <span className="ss-brand-name">Omegaverse测试</span>
         </Link>
 

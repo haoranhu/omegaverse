@@ -10,41 +10,25 @@
       "primary": true
     },
     {
-      "label": "订阅解读版 · $9.90 /月",
-      "href": "/pricing/",
+      "label": "解读版 · $9.90 /月",
+      "href": "/pricing/#plans",
       "primary": false,
-      "action": "checkout",
-      "product": "reader",
-      "provider": "stripe"
+      "action": "link"
     },
     {
-      "label": "订阅作者版 · $19.90 /月",
-      "href": "/pricing/",
+      "label": "作者版 · $19.90 /月",
+      "href": "/pricing/#plans",
       "primary": false,
-      "action": "checkout",
-      "product": "author",
-      "provider": "stripe"
+      "action": "link"
     },
     {
-      "label": "买 50 次云端解读 · $4.90",
-      "href": "/pricing/",
+      "label": "50 次云端解读 · $4.90",
+      "href": "/pricing/#plans",
       "primary": false,
-      "action": "checkout",
-      "product": "pack50",
-      "provider": "stripe"
+      "action": "link"
     }
   ],
   "sections": [
-    {
-      "id": "who-it-is-for",
-      "title": "这套价格给谁",
-      "body": "免费路径给只想看看自己等级、信息素和匹配对象的人；付费档给需要把结果扩写成成文角色文字的人——同人写手、跑团主持人、想把自己的设定补完整的人。"
-    },
-    {
-      "id": "free",
-      "title": "免费版 · $0",
-      "body": "免费版不收钱、不用登录。20 道四选一情境题、固定计分表、七个等级的最高分、1–2 种信息素气味、匹配对象和五条特质条，全部在本机算出。结果卡可以导出 PNG，也可以调起系统分享。"
-    },
     {
       "id": "plans",
       "title": "付费档",
@@ -71,6 +55,16 @@
           "body": "一次性买断，不订阅、不续费。50 次一次买够，永不过期。"
         }
       ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "这套价格给谁",
+      "body": "免费路径给只想看看自己等级、信息素和匹配对象的人；付费档给需要把结果扩写成成文角色文字的人——同人写手、跑团主持人、想把自己的设定补完整的人。"
+    },
+    {
+      "id": "free",
+      "title": "免费版 · $0",
+      "body": "免费版不收钱、不用登录。20 道四选一情境题、固定计分表、七个等级的最高分、1–2 种信息素气味、匹配对象和五条特质条，全部在本机算出。结果卡可以导出 PNG，也可以调起系统分享。"
     },
     {
       "id": "compare",

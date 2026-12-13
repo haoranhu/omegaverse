@@ -334,7 +334,7 @@ export function QuizTool({ t }: Props) {
               {mode === "demo"
                 ? t.quizDemoGo
                 : pick === null
-                  ? t.quizNotReady
+                  ? t.quizPickHint
                   : index === total - 1
                     ? t.quizFinish
                     : t.quizNext}

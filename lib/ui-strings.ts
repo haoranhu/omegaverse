@@ -38,6 +38,7 @@ const primary = {
   quizDemoGo: "直接看示例卡",
   quizDemoHint: "示例卡用随机答案生成，用来先看看卡片长什么样；自己作答请切回逐题选择。",
   quizNotReady: "先选一个再继续",
+  quizPickHint: "先选一个",
   quizWorking: "正在按固定计分表汇总…",
   quizQuestionOf: "第 {current} 题，共 {total} 题",
   quizOptionLabel: "选项 {letter}",

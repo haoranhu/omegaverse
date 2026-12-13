@@ -11,7 +11,7 @@ export const SCHEMA_STATEMENTS = [
   "create index if not exists shipsite_credits_user on shipsite_credits (user_id)",
   "create table if not exists shipsite_readings ( id text primary key, user_id text, email text, answers text not null, result text not null, status text not null default 'queued', reading text, error text, created_at text not null, updated_at text not null )",
   "create index if not exists shipsite_readings_user on shipsite_readings (user_id, created_at)",
-  "create table if not exists shipsite_contact_messages ( id text primary key, name text, email text not null, message text not null, path text, user_agent text, created_at text not null )",
+  "create table if not exists shipsite_contact_messages ( id text primary key, name text, email text not null, message text not null, path text, user_agent text, payload text, created_at text not null )",
   "create table if not exists shipsite_events ( id text primary key, name text not null, path text, props text, created_at text not null )",
 ];
 

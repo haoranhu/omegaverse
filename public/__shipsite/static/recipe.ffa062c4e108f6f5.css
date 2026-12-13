@@ -25,8 +25,6 @@ h1,h2,h3,h4,.ss-brand,.ss-rank-glyph{font-family:var(--font-heading);font-weight
 .ss-primary:hover{background:#F0C065}
 .ss-primary:active{background:#D19B33;transform:translateY(1px)}
 .ss-primary:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
-.ss-primary[data-ready="false"]{background:#5E5029;color:#EDE7D4}
-.ss-primary[data-ready="false"]:hover{background:#6B5A2E}
 .ss-secondary{background:transparent;color:var(--text);border:1.5px solid var(--secondary);border-radius:var(--radius-control);min-height:48px;padding:.7rem 1.4rem}
 .ss-secondary:hover{background:rgba(199,155,134,0.16);color:var(--accent);border-color:var(--accent)}
 .ss-secondary:active{background:rgba(199,155,134,0.28);transform:translateY(1px)}

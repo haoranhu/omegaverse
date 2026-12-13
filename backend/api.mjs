@@ -271,10 +271,20 @@ async function contact(request, env) {
   message = message.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "email_invalid" }, 400);
   if (message.length < 4) return json({ ok: false, error: "message_too_short" }, 400);
-  await env.DB.prepare("insert into shipsite_contact_messages (id, name, email, message, path, user_agent, created_at) values (?,?,?,?,?,?,?)")
-    .bind(newId("c"), name.slice(0, 120) || null, email.slice(0, 200), message.slice(0, 4000), path.slice(0, 300) || null,
-      (request.headers.get("user-agent") || "").slice(0, 300), nowIso()).run();
-  return json({ ok: true, stored: true });
+  // The contract the owner's inbox reads: id "msg_" + 16 hex, the page the
+  // message was sent from, and one JSON payload holding name, email and
+  // message (owner-accounts.md). path falls back to the referer when the form
+  // sends none, so a row is never left without the page it came from.
+  if (!path || path.startsWith("/api/")) {
+    try { path = new URL(request.headers.get("referer") || "", request.url).pathname; } catch { path = ""; }
+  }
+  if (!path || path.startsWith("/api/")) path = "/contact/";
+  const contactId = `msg_${[...crypto.getRandomValues(new Uint8Array(8))].map((byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+  const payload = JSON.stringify({ name: name.slice(0, 120), email: email.slice(0, 200), message: message.slice(0, 4000) });
+  await env.DB.prepare("insert into shipsite_contact_messages (id, name, email, message, path, user_agent, payload, created_at) values (?,?,?,?,?,?,?,?)")
+    .bind(contactId, name.slice(0, 120) || null, email.slice(0, 200), message.slice(0, 4000), path.slice(0, 300) || "/contact/",
+      (request.headers.get("user-agent") || "").slice(0, 300), payload, nowIso()).run();
+  return json({ ok: true, stored: true, id: contactId });
 }
 
 async function events(request, env) {

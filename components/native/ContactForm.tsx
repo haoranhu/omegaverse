@@ -31,6 +31,7 @@ export function ContactForm({ t }: { t: UiStrings }) {
           email,
           category: String(data.get("category") ?? "other"),
           message,
+          path: window.location.pathname,
         }),
       });
       if (!response.ok) {

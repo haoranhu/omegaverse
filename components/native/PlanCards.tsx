@@ -57,16 +57,13 @@ export function PlanCards({ t }: { t: UiStrings }) {
           </p>
           <p className="ss-plan-note">
             <span data-price="month">150 次云端解读 / 月</span>
-            <span data-price="year">折合 {money(8.25)} / 月 · 按年 {money(99)} 计费</span>
+            <span data-price="year">折合 {money(8.25)} / 月，比按月省 17%</span>
           </p>
           <ul className="ss-plan-list">
             <li>每次 600–900 字角色解读 + 一段 SFW 情景片段</li>
             <li>次数每月刷新，够给自己写</li>
             <li>本机结果卡始终免费</li>
           </ul>
-          <p className="ss-plan-state" data-plan-state="closed">
-            结账暂未开放，开放后在此下单
-          </p>
         </article>
 
         <article className="ss-plan">
@@ -79,16 +76,13 @@ export function PlanCards({ t }: { t: UiStrings }) {
           </p>
           <p className="ss-plan-note">
             <span data-price="month">500 次云端解读 / 月</span>
-            <span data-price="year">折合 {money(16.58)} / 月 · 按年 {money(199)} 计费</span>
+            <span data-price="year">折合 {money(16.58)} / 月，比按月省 17%</span>
           </p>
           <ul className="ss-plan-list">
             <li>每次 1200–1600 字成文</li>
             <li>连载与多角色轮换着写</li>
             <li>次数每月刷新</li>
           </ul>
-          <p className="ss-plan-state" data-plan-state="closed">
-            结账暂未开放，开放后在此下单
-          </p>
         </article>
 
         <article className="ss-plan">
@@ -103,11 +97,12 @@ export function PlanCards({ t }: { t: UiStrings }) {
             <li>用不完不过期</li>
             <li>每次 600–900 字</li>
           </ul>
-          <p className="ss-plan-state" data-plan-state="closed">
-            结账暂未开放，开放后在此下单
-          </p>
         </article>
       </div>
+
+      <p className="ss-plan-state" data-plan-state="closed">
+        结账暂未开放，开放后在此下单
+      </p>
 
       <p className="ss-plans-note">
         {t.plansNote}{" "}

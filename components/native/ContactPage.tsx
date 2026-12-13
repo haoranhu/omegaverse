@@ -20,14 +20,14 @@ export function ContactPage({ route, content, config }: { route: Route; content:
       <main id="main" className="ss-main">
         <section className="ss-contact-head" aria-labelledby="page-title">
           <div className="ss-contact-inner">
+            <h1 id="page-title" className="ss-page-title">
+              {content.h1}
+            </h1>
             <div className="ss-contact-intro">
-              <h1 id="page-title" className="ss-page-title">
-                {content.h1}
-              </h1>
               {content.heroText ? <p className="ss-page-lede">{renderCopy(content.heroText)}</p> : null}
             </div>
             <div className="ss-contact-panel">
-              <h2 className="ss-contact-panel-title">写一条留言</h2>
+              <h2 className="ss-contact-panel-title">{t.contactPanelTitle}</h2>
               <ContactForm t={t} />
             </div>
           </div>
@@ -39,7 +39,7 @@ export function ContactPage({ route, content, config }: { route: Route; content:
           <section id="faq" className="ss-section" aria-labelledby="faq-heading">
             <div className="ss-section-inner">
               <h2 id="faq-heading" className="ss-section-title">
-                常见问题
+                {t.faqHeading}
               </h2>
               <FaqList items={faq} />
             </div>

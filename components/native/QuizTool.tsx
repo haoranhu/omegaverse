@@ -1,459 +1,538 @@
 "use client";
 
-// 20 道四选一情境题，本机计分，结果是一张可以导出、可以分享的卡。
-// 不作答不占位：结果区在算出结果之前不存在。
+// 二十道情境题，全程在本机计分：选题型 → 一题一屏 → 面板翻成一张纸卡，
+// 卡上是等级、三条特征、信息素与七条等级得分条，可以导出 PNG。
+// 结果出现之前结果区不存在；每一步的状态都写在面板上，看得见。
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { QUESTIONS, scoreQuiz, type QuizResult, type Tier, TIER_BY_KEY } from "../../lib/quiz-data";
+import {
+  QUESTIONS,
+  scoreQuiz,
+  TIER_BY_KEY,
+  type QuizResult,
+  type Tier,
+  type TierKey,
+} from "../../lib/quiz-data";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { SiteEvents } from "../../components/SiteEvents";
 
 type Props = { t: UiStrings };
 
+type Stage = "arrive" | "asking" | "result";
+type Mode = "self" | "character";
+
 const LETTERS = ["A", "B", "C", "D"];
+// 固定次序：等级得分条与面板底部的刻度都按这个顺序排。
+const BAR_ORDER: TierKey[] = ["enigma", "alpha", "delta", "beta", "gamma", "omega", "sigma"];
+const GLYPH: Record<TierKey, string> = {
+  alpha: "Α",
+  beta: "Β",
+  delta: "Δ",
+  gamma: "Γ",
+  sigma: "Σ",
+  omega: "Ω",
+  enigma: "Ξ",
+};
+
+function leadingTier(answers: Array<number | null>): Tier | null {
+  if (!answers.some((a) => a !== null && a !== undefined)) return null;
+  return scoreQuiz(answers).tier;
+}
+
+/* ---------- 导出：在浏览器里画一张结果卡 ---------- */
+function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const lines: string[] = [];
+  let line = "";
+  for (const char of Array.from(text)) {
+    const next = line + char;
+    if (ctx.measureText(next).width > maxWidth && line) {
+      lines.push(line);
+      line = char;
+    } else {
+      line = next;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
 
 function drawCard(result: QuizResult, t: UiStrings): HTMLCanvasElement {
   const width = 1080;
-  const height = 1350;
+  const height = 1440;
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("canvas_unavailable");
 
-  const bg = "#12302a";
-  const panel = "#1b4038";
-  const text = "#eff2e8";
-  const soft = "#c6cbbd";
-  const accent = "#e7b24c";
+  const paper = "#F7E9E6";
+  const ink = "#2A161C";
+  const soft = "#6B4A52";
+  const line = "#DFC7C8";
+  const accent = "#8C4A5F";
 
-  ctx.fillStyle = bg;
+  ctx.fillStyle = paper;
   ctx.fillRect(0, 0, width, height);
 
-  ctx.strokeStyle = panel;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(40, 40, width - 80, height - 80);
-
   ctx.fillStyle = soft;
-  ctx.font = "500 30px system-ui, sans-serif";
-  ctx.fillText(`OMEGAVERSE · ABO ${result.level}`, 80, 118);
+  ctx.font = "500 28px 'Noto Sans SC', system-ui, sans-serif";
+  ctx.fillText("OMEGAVERSE · ABO", 80, 120);
+  ctx.textAlign = "right";
+  ctx.fillText(formatMessage(t.resultRank, { rank: result.tier.rank }), width - 80, 120);
+  ctx.textAlign = "left";
 
   ctx.fillStyle = accent;
-  ctx.fillRect(80, 150, 88, 6);
+  ctx.font = "600 132px 'Noto Serif SC', Georgia, serif";
+  ctx.fillText(GLYPH[result.tier.key], 80, 268);
 
-  ctx.fillStyle = text;
-  ctx.font = "600 128px system-ui, sans-serif";
-  ctx.fillText(result.tier.name.toUpperCase(), 80, 320);
+  ctx.fillStyle = ink;
+  ctx.font = "600 52px 'Noto Serif SC', Georgia, serif";
+  ctx.fillText(`${result.tier.name} · ${result.tier.onesentence}`, 80, 350);
 
   ctx.fillStyle = soft;
-  ctx.font = "400 34px system-ui, sans-serif";
-  ctx.fillText(result.level, 80, 378);
-
-  ctx.fillStyle = text;
-  ctx.font = "400 32px system-ui, sans-serif";
-  const chars = [...result.tier.definition];
-  let line = "";
-  let y = 452;
-  for (const char of chars) {
-    line += char;
-    if ([...line].length >= 29 || char === "\n") {
-      ctx.fillText(line, 80, y);
-      y += 50;
-      line = "";
-      if (y > 780) break;
-    }
+  ctx.font = "400 30px 'Noto Sans SC', system-ui, sans-serif";
+  let y = 414;
+  for (const textLine of wrapLines(ctx, result.tier.definition, width - 160)) {
+    ctx.fillText(textLine, 80, y);
+    y += 46;
   }
-  if (line) ctx.fillText(line, 80, y);
 
-  ctx.fillStyle = accent;
-  ctx.font = "500 28px system-ui, sans-serif";
-  ctx.fillText(`${t.resultScentLabel}`, 80, 900);
-  ctx.fillStyle = text;
-  ctx.font = "600 52px system-ui, sans-serif";
-  ctx.fillText(result.scents.join(" · "), 80, 962);
-
-  ctx.font = "400 26px system-ui, sans-serif";
-  result.traits.forEach((trait, index) => {
-    const top = 1030 + index * 46;
+  y += 24;
+  ctx.fillStyle = ink;
+  ctx.font = "600 26px 'Noto Sans SC', system-ui, sans-serif";
+  ctx.fillText(t.resultTraitsLabel, 80, y);
+  y += 44;
+  ctx.font = "400 30px 'Noto Sans SC', system-ui, sans-serif";
+  for (const trait of result.traits) {
     ctx.fillStyle = soft;
-    ctx.fillText(trait.label, 80, top + 8);
-    ctx.fillStyle = panel;
-    ctx.fillRect(200, top - 12, 640, 18);
-    ctx.fillStyle = accent;
-    ctx.fillRect(200, top - 12, (640 * trait.value) / 100, 18);
-    ctx.fillStyle = text;
-    ctx.fillText(String(trait.value), 860, top + 8);
+    ctx.fillText(`${trait.label} ${trait.value}`, 96, y);
+    y += 44;
+  }
+
+  y += 12;
+  ctx.fillStyle = ink;
+  ctx.font = "600 26px 'Noto Sans SC', system-ui, sans-serif";
+  ctx.fillText(`${t.resultScentLabel}　${result.scents.join(" · ")}`, 80, y);
+  y += 46;
+  ctx.fillText(`${t.resultMatchLabel}　${TIER_BY_KEY[result.tier.match].name}`, 80, y);
+
+  y += 40;
+  const barTop = y + 30;
+  const barMax = width - 300;
+  const top = Math.max(...BAR_ORDER.map((key) => result.scores[key] ?? 0), 1);
+  BAR_ORDER.forEach((key, index) => {
+    const rowY = barTop + index * 56;
+    ctx.fillStyle = soft;
+    ctx.font = "500 26px 'Noto Sans SC', system-ui, sans-serif";
+    ctx.fillText(TIER_BY_KEY[key].name, 80, rowY + 22);
+    ctx.fillStyle = line;
+    ctx.fillRect(280, rowY + 4, barMax, 16);
+    ctx.fillStyle = key === result.tier.key ? accent : "#B98A9A";
+    ctx.fillRect(280, rowY + 4, Math.round((barMax * (result.scores[key] ?? 0)) / top), 16);
+    ctx.fillStyle = soft;
+    ctx.textAlign = "right";
+    ctx.fillText(String(result.scores[key] ?? 0), width - 80, rowY + 22);
+    ctx.textAlign = "left";
   });
 
   ctx.fillStyle = soft;
-  ctx.font = "400 26px system-ui, sans-serif";
-  ctx.fillText(`${t.resultMatchLabel} · ${TIER_BY_KEY[result.tier.match].name}`, 80, 1290);
-  ctx.fillText(`${t.resultSerialLabel} · ${result.serial}`, 560, 1290);
+  ctx.font = "400 24px 'Noto Sans SC', system-ui, sans-serif";
+  ctx.fillText(t.resultScoreLine, 80, height - 70);
 
   return canvas;
 }
 
-export function QuizTool({ t }: Props) {
+export default function QuizTool({ t }: Props) {
+  const [stage, setStage] = useState<Stage>("arrive");
+  // 测谁：自己或角色。默认给自己测，主按钮一进门就能按。
+  const [mode, setMode] = useState<Mode>("self");
   const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<Array<number | null>>(() => QUESTIONS.map(() => null));
-  const [state, setState] = useState<"answering" | "result">("answering");
+  const [answers, setAnswers] = useState<Array<number | null>>(() =>
+    new Array(QUESTIONS.length).fill(null),
+  );
   const [result, setResult] = useState<QuizResult | null>(null);
-  const [seconds, setSeconds] = useState(0);
   const [status, setStatus] = useState("");
-  const [warn, setWarn] = useState(false);
-  const [mode, setMode] = useState<"one-by-one" | "demo">("one-by-one");
   const [exporting, setExporting] = useState(false);
-  const [cloud, setCloud] = useState<{ state: "idle" | "busy" | "text" | "missing" | "error"; text?: string }>({
-    state: "idle",
-  });
-  const rootRef = useRef<HTMLElement | null>(null);
+  const [editing, setEditing] = useState<number | null>(null);
 
-  const question = QUESTIONS[index];
-  const total = QUESTIONS.length;
-  const pick = answers[index];
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const modeRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    if (state === "result") return;
-    const timer = window.setInterval(() => setSeconds((value) => value + 1), 1000);
-    return () => window.clearInterval(timer);
-  }, [state]);
-
-  const choose = (option: number) => {
-    setAnswers((current) => current.map((value, position) => (position === index ? option : value)));
+  const start = useCallback(() => {
     setStatus("");
-    setWarn(false);
-  };
-
-  const finish = useCallback((finalAnswers: Array<number | null>) => {
-    setResult(scoreQuiz(finalAnswers));
-    setState("result");
-    window.setTimeout(() => {
-      const node = rootRef.current;
-      if (!node) return;
-      const top = node.getBoundingClientRect().top + window.scrollY - 12;
-      window.scrollTo({ top, behavior: "auto" });
-    }, 0);
+    setAnswers(new Array(QUESTIONS.length).fill(null));
+    setIndex(0);
+    setResult(null);
+    setStage("asking");
   }, []);
 
-  const next = () => {
-    if (mode === "demo") {
-      randomize();
-      return;
-    }
-    if (pick === null) {
-      setWarn(true);
-      return;
-    }
-    if (index < total - 1) {
-      setIndex(index + 1);
-      return;
-    }
-    finish(answers);
-  };
+  const pick = useCallback(
+    (option: number) => {
+      const next = answers.slice();
+      next[index] = option;
+      setAnswers(next);
+      if (index >= QUESTIONS.length - 1) {
+        const computed = scoreQuiz(next);
+        setResult(computed);
+        setStage("result");
+      } else {
+        setIndex(index + 1);
+      }
+    },
+    [answers, index],
+  );
 
-  const back = () => {
-    if (index > 0) setIndex(index - 1);
-  };
+  const back = useCallback(() => {
+    setIndex((current) => Math.max(0, current - 1));
+  }, []);
 
-  const randomize = () => {
-    const picked = QUESTIONS.map(() => Math.floor(Math.random() * 4));
-    setAnswers(picked);
-    setWarn(false);
-    finish(picked);
-  };
-
-  const changeMode = (value: string) => {
-    setMode(value === "demo" ? "demo" : "one-by-one");
-    setAnswers(QUESTIONS.map(() => null));
+  const restart = useCallback(() => {
+    setAnswers(new Array(QUESTIONS.length).fill(null));
     setIndex(0);
-    setSeconds(0);
     setResult(null);
-    setState("answering");
     setStatus("");
-    setWarn(false);
-  };
+    setStage("arrive");
+  }, []);
 
-  const restart = () => {
-    setAnswers(QUESTIONS.map(() => null));
-    setIndex(0);
-    setSeconds(0);
-    setResult(null);
-    setState("answering");
+  // 结果卡上看得到每一题选了什么；点题号在原地打开那一题，结果卡留在下面，
+  // 改完立刻重算——访客不必离开自己的结果。
+  const review = useCallback((questionIndex: number) => {
+    setEditing(questionIndex);
     setStatus("");
-    setWarn(false);
-    setCloud({ state: "idle" });
-  };
+  }, []);
 
-  const exportPng = async () => {
-    if (!result) return;
+  const applyAnswer = useCallback(
+    (questionIndex: number, option: number) => {
+      const next = answers.slice();
+      next[questionIndex] = option;
+      setAnswers(next);
+      setResult(scoreQuiz(next));
+      setEditing(null);
+      setStatus("");
+    },
+    [answers],
+  );
+
+  const exportPng = useCallback(async () => {
+    if (!result || exporting) return;
     setExporting(true);
     setStatus("");
     try {
       const canvas = drawCard(result, t);
-      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob((value) => resolve(value), "image/png"));
-      if (!blob) throw new Error("to_blob_failed");
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("blob_failed");
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `omegaverse-${result.tier.key}-${result.serial}.png`;
+      link.download = `omegaverse-${result.tier.key}.png`;
       document.body.appendChild(link);
       link.click();
       link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setStatus(t.exportDone);
     } catch {
-      setStatus(t.exportPngFailed);
+      setStatus(t.exportFailed);
     } finally {
       setExporting(false);
     }
-  };
+  }, [result, exporting, t]);
 
-  const share = async () => {
-    if (!result) return;
-    const text = `${result.tier.name} · ${result.level} · ${t.resultScentLabel} ${result.scents.join(" · ")}`;
-    const url = window.location.origin + "/";
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: "Omegaverse测试", text, url });
-        setStatus(t.shareCopied);
-        return;
-      }
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      setStatus(t.shareCopied);
-    } catch {
-      setStatus(t.shareFailed);
-    }
-  };
+  useEffect(() => {
+    if (stage !== "result" || !cardRef.current) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cardRef.current.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+  }, [stage]);
 
-  const askCloud = async () => {
-    if (!result) return;
-    setCloud({ state: "busy" });
-    try {
-      const response = await fetch("/api/readings", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ answers, tier: result.tier.key, level: result.level }),
-      });
-      const data = (await response.json().catch(() => ({}))) as { text?: string; error?: string };
-      if (response.ok && data.text) {
-        setCloud({ state: "text", text: data.text });
-        return;
-      }
-      if (data.error === "api_key_missing" || response.status === 503) {
-        setCloud({ state: "missing" });
-        return;
-      }
-      setCloud({ state: "error" });
-    } catch {
-      setCloud({ state: "error" });
-    }
-  };
-
-  const progress = Math.round(((index + (pick === null ? 0 : 1)) / total) * 100);
+  const question = QUESTIONS[index];
+  const lead = stage === "asking" ? leadingTier(answers) : result?.tier ?? null;
+  const progress = stage === "result" ? 100 : (index / QUESTIONS.length) * 100;
 
   return (
     <section
       className="ss-tool"
-      id="tool"
-      ref={rootRef}
-      data-capability="abo-quiz"
-      data-operation="score-quiz"
-      data-state={warn ? "error" : state === "result" ? "success" : "idle"}
-      aria-label={t.quizLabel}
+      id="abo-quiz"
+      data-capability="abo-twenty-question-test"
+      data-operation="tool-spec"
+      data-state={stage === "result" ? "result" : stage === "asking" ? "working" : "idle"}
+      aria-label={t.quizToolLabel}
     >
-      <SiteEvents />
+      {stage !== "result" ? (
+        <div className="ss-tool-part ss-tool-panel" data-tool-panel="quiz">
+          <p className="ss-tool-kicker">{t.quizKicker}</p>
 
-      {state === "answering" ? (
-        <div className="ss-quiz">
-          <div className="ss-quiz-head">
-            <div
-              className="ss-progress"
-              role="progressbar"
-              aria-valuemin={1}
-              aria-valuemax={total}
-              aria-valuenow={index + 1}
-              aria-label={formatMessage(t.quizProgress, { current: index + 1, total })}
-            >
-              <span className="ss-progress-fill" style={{ width: `${Math.max(5, progress)}%` }} />
-            </div>
-            <p className="ss-quiz-count" data-progress="">
-              {formatMessage(t.quizProgress, { current: index + 1, total })}
-            </p>
-            <p className="ss-quiz-time">{formatMessage(t.quizElapsed, { seconds })}</p>
-            <label className="ss-quiz-mode">
-              <span className="ss-quiz-mode-label">{t.quizModeLabel}</span>
-              <select
-                id="answers"
-                name="answers"
-                data-tool-input="answers"
-                data-input="answers"
-                className="ss-select"
-                value={mode}
-                onChange={(event) => changeMode(event.target.value)}
+          <div
+            className="ss-mode"
+            role="radiogroup"
+            aria-label={t.quizModeGroupLabel}
+            ref={modeRef}
+            data-tool-input="mode"
+          >
+            {(["self", "character"] as const).map((value) => (
+              <label
+                key={value}
+                className="ss-mode-option"
+                data-mode={value}
+                data-checked={mode === value ? "true" : "false"}
               >
-                <option value="one-by-one">{t.quizModeOneByOne}</option>
-                <option value="demo">{t.quizModeDemo}</option>
-              </select>
-            </label>
+                <input
+                  type="radio"
+                  name="quiz-mode"
+                  value={value}
+                  checked={mode === value}
+                  onChange={() => {
+                    setMode(value);
+                    setStatus("");
+                  }}
+                />
+                <span>{value === "self" ? t.quizModeSelf : t.quizModeCharacter}</span>
+              </label>
+            ))}
           </div>
 
-          <div className="ss-question" key={question.id}>
-            <h2 className="ss-question-title" id="question-title">
-              {question.prompt}
-            </h2>
-            <div className="ss-options" role="group" aria-labelledby="question-title">
-              {question.options.map((option, optionIndex) => (
+          {stage === "arrive" ? (
+            <>
+              <button
+                type="button"
+                className="ss-primary"
+                data-primary="true"
+                data-jtbd-action="start"
+                data-tool-action="start"
+                onClick={start}
+              >
+                {t.quizStart}
+              </button>
+              <p className="ss-tool-hint">{t.quizHint}</p>
+            </>
+          ) : (
+            <>
+              <div className="ss-asking-head">
+                <p className="ss-asking-count" data-progress>
+                  {formatMessage(t.quizProgress, { current: index + 1, total: QUESTIONS.length })}
+                </p>
+                <p className="ss-asking-mode">
+                  {mode === "character" ? t.quizModeCharacter : t.quizModeSelf}
+                </p>
+              </div>
+              <div
+                className="ss-progress"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={QUESTIONS.length}
+                aria-valuenow={index}
+                aria-label={t.quizProgressLabel}
+              >
+                <span className="ss-progress-fill" style={{ width: `${progress}%` }} />
+              </div>
+              <h2 className="ss-question-title">{question.prompt}</h2>
+              <div className="ss-options" role="group" aria-label={t.quizOptionsLabel}>
+                {question.options.map((option, optionIndex) => (
+                  <button
+                    type="button"
+                    className="ss-option"
+                    data-option
+                    data-option-index={optionIndex}
+                    key={optionIndex}
+                    onClick={() => pick(optionIndex)}
+                  >
+                    <span className="ss-option-letter" aria-hidden="true">
+                      {LETTERS[optionIndex]}
+                    </span>
+                    <span className="ss-option-text">{option.label}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="ss-asking-foot">
                 <button
-                  key={option.label}
                   type="button"
-                  className="ss-option"
-                  data-option=""
-                  aria-pressed={pick === optionIndex}
-                  data-selected={pick === optionIndex ? "" : undefined}
-                  onClick={() => choose(optionIndex)}
+                  className="ss-quiet"
+                  data-tool-action="back"
+                  onClick={back}
+                  disabled={index === 0}
                 >
-                  <span className="ss-option-letter" aria-hidden="true">
-                    {LETTERS[optionIndex]}
-                  </span>
-                  <span className="ss-option-label">{option.label}</span>
+                  {t.quizBack}
                 </button>
-              ))}
-            </div>
-            {mode === "demo" ? <p className="ss-quiz-demo-line">{t.quizDemoHint}</p> : null}
-          </div>
+                <p className="ss-asking-note">{t.quizTapNote}</p>
+              </div>
+            </>
+          )}
 
-          <div className="ss-quiz-foot">
-            <button
-              type="button"
-              className="ss-primary ss-quiz-next"
-              data-primary=""
-              data-tool-primary=""
-              data-tool-action="primary"
-              data-ready={mode === "demo" || pick !== null ? "true" : "false"}
-              onClick={next}
-            >
-              {mode === "demo"
-                ? t.quizDemoGo
-                : pick === null
-                  ? t.quizPickHint
-                  : index === total - 1
-                    ? t.quizFinish
-                    : t.quizNext}
-            </button>
-            <button type="button" className="ss-quiet" data-tool-action="back" onClick={back} disabled={index === 0}>
-              {t.quizBack}
-            </button>
-            <button type="button" className="ss-quiet" data-tool-action="random" onClick={randomize}>
-              {t.quizRandom}
-            </button>
-            {pick === null ? (
-              <p
-                className="ss-hint"
-                id="quiz-hint"
-                data-tool-hint=""
-                data-tool-output={warn || pick === null ? t.quizNotReady : undefined}
-                data-tool-error={warn ? "" : undefined}
-                role={warn ? "alert" : "status"}
+          {status ? (
+            <p className="ss-tool-status" role="status" aria-live="polite">
+              {status}
+            </p>
+          ) : null}
+
+          <div className="ladder" aria-hidden="true" data-tool-ladder>
+            {BAR_ORDER.map((key) => (
+              <span
+                key={key}
+                className={
+                  lead && lead.key === key ? "ladder-step is-lit" : "ladder-step"
+                }
+                data-lit={lead && lead.key === key ? "true" : undefined}
               >
-                {t.quizNotReady}
-              </p>
-            ) : null}
+                <span className="ladder-tick" />
+                <span className="ladder-name">{TIER_BY_KEY[key].name}</span>
+              </span>
+            ))}
           </div>
         </div>
       ) : null}
 
-      {state === "result" && result ? (
-        <div className="ss-result-wrap">
-          <div
-            className="ss-result-card"
-            data-result=""
-            data-tool-output={`${result.tier.name} · ${result.level} · ${result.scents.join(" / ")}`}
-            tabIndex={-1}
-          >
-            <div className="ss-card-top">
-              <span className="ss-card-mark">{t.resultTitle}</span>
-              <span className="ss-card-note">{t.resultCardMark}</span>
-            </div>
-            <div className="ss-card-head">
-              <div>
-                <h2 className="ss-card-name">{result.tier.name}</h2>
-                <p className="ss-card-level">{formatMessage(t.resultRankOf, { rank: result.tier.rank, total: 7 })}</p>
+      {stage === "result" && result ? (
+        <div ref={cardRef} data-tool-output="result">
+          {editing !== null ? (
+            <div className="ss-tool-part ss-editing" data-tool-panel="edit">
+              <div className="ss-asking-head">
+                <p className="ss-asking-count">
+                  {formatMessage(t.quizProgress, { current: editing + 1, total: QUESTIONS.length })}
+                </p>
+                <p className="ss-asking-mode">
+                  {mode === "character" ? t.quizModeCharacter : t.quizModeSelf}
+                </p>
               </div>
-              <div className="ss-card-scents">
-                <p className="ss-card-label">{t.resultScentLabel}</p>
-                <p className="ss-card-scent">{result.scents.join(" · ")}</p>
+              <h2 className="ss-question-title">{QUESTIONS[editing].prompt}</h2>
+              <div className="ss-options" role="group" aria-label={t.quizOptionsLabel}>
+                {QUESTIONS[editing].options.map((option, optionIndex) => (
+                  <button
+                    type="button"
+                    className={answers[editing] === optionIndex ? "ss-option is-chosen" : "ss-option"}
+                    data-option
+                    data-option-index={optionIndex}
+                    key={optionIndex}
+                    onClick={() => applyAnswer(editing, optionIndex)}
+                  >
+                    <span className="ss-option-letter" aria-hidden="true">
+                      {LETTERS[optionIndex]}
+                    </span>
+                    <span className="ss-option-text">{option.label}</span>
+                  </button>
+                ))}
               </div>
-            </div>
-
-            <div className="ss-card-actions">
               <button
                 type="button"
-                className="ss-primary"
-                data-tool-action="export"
-                onClick={exportPng}
-                aria-busy={exporting}
+                className="ss-quiet"
+                data-tool-action="result"
+                onClick={() => setEditing(null)}
               >
-                {exporting ? t.exportPngBusy : t.exportPng}
-              </button>
-              <button type="button" className="ss-secondary" data-tool-action="share" onClick={share}>
-                {t.share}
-              </button>
-              <button type="button" className="ss-quiet" data-tool-action="restart" onClick={restart} aria-label={t.restartLabel}>
-                {t.restart}
+                {t.quizBackToResult}
               </button>
             </div>
-            {status ? (
-              <p className="ss-status" role="status" aria-live="polite">
-                {status}
-              </p>
-            ) : null}
-
-            <p className="ss-card-def">{result.tier.definition}</p>
-
-            <div className="ss-bars" role="group" aria-label={t.resultTraitsLabel}>
-              {result.traits.map((trait) => (
-                <div className="ss-bar-row" key={trait.label} data-trait-bar={trait.value}>
-                  <span className="ss-bar-label">{trait.label}</span>
-                  <span className="ss-bar-track">
-                    <span className="ss-bar-fill" style={{ width: `${trait.value}%` }} />
-                  </span>
-                  <span className="ss-bar-value">{trait.value}</span>
+          ) : null}
+          <div className="result-card">
+            <div className="rc-main">
+              <div className="rc-head">
+                <span className="rc-glyph" aria-hidden="true">
+                  {GLYPH[result.tier.key]}
+                </span>
+                <div className="rc-title">
+                  <p className="rc-label">{t.resultCardLabel}</p>
+                  <h2 className="rc-name" data-result-tier={result.tier.key}>
+                    {result.tier.name} · {result.tier.onesentence}
+                  </h2>
+                  <p className="result-tier" data-result-rank={result.tier.rank}>
+                    {formatMessage(t.resultRank, { rank: result.tier.rank })}
+                  </p>
                 </div>
-              ))}
-            </div>
-
-            <div className="ss-card-foot">
-              <p>
-                <span className="ss-card-label">{t.resultMatchLabel}</span> {TIER_BY_KEY[result.tier.match].name}
-              </p>
-              <p>
-                <span className="ss-card-label">{t.resultSerialLabel}</span> {result.serial}
-              </p>
-            </div>
-            <p className="ss-card-fine">{t.resultScoreLine}</p>
-          </div>
-
-          <div className="ss-cloud">
-            <div>
-              <h3 className="ss-cloud-title">{t.cloudTitle}</h3>
-              <p className="ss-cloud-body">{t.cloudBody}</p>
-            </div>
-            <button
-              type="button"
-              className="ss-secondary"
-              onClick={askCloud}
-              disabled={cloud.state === "busy"}
-              aria-busy={cloud.state === "busy"}
-            >
-              {cloud.state === "busy" ? t.cloudBusy : t.cloudAction}
-            </button>
-            {cloud.state === "missing" ? <p className="ss-cloud-note">{t.cloudMissing}</p> : null}
-            {cloud.state === "error" ? <p className="ss-cloud-note">{cloud.state === "error" ? t.cloudFailed : ""}</p> : null}
-            {cloud.state === "text" && cloud.text ? (
-              <div className="ss-cloud-text">
-                <p className="ss-card-label">{t.cloudDone}</p>
-                <p>{cloud.text}</p>
               </div>
-            ) : null}
+
+              <p className="result-def">{result.tier.definition}</p>
+
+              <dl className="rc-meta">
+                <div>
+                  <dt>{t.resultScentLabel}</dt>
+                  <dd>{result.scents.join(" · ")}</dd>
+                </div>
+                <div>
+                  <dt>{t.resultMatchLabel}</dt>
+                  <dd>{TIER_BY_KEY[result.tier.match].name}</dd>
+                </div>
+              </dl>
+
+              <div className="rc-actions">
+                <button
+                  type="button"
+                  className="card-action"
+                  data-tool-action="export"
+                  onClick={exportPng}
+                  aria-busy={exporting}
+                >
+                  {exporting ? t.exportPngBusy : t.exportPng}
+                </button>
+                <button type="button" className="card-quiet" data-tool-action="restart" onClick={restart}>
+                  {t.restart}
+                </button>
+              </div>
+              {status ? (
+                <p className="ss-card-status" role="status" aria-live="polite">
+                  {status}
+                </p>
+              ) : null}
+
+              <p className="rc-fine">{t.resultScoreLine}</p>
+            </div>
+
+            <div className="rc-side">
+              <div className="rc-block">
+                <p className="rc-label">{t.resultTraitsLabel}</p>
+                <ul className="rc-traits">
+                  {result.traits.map((trait) => (
+                    <li key={trait.label}>
+                      <span>{trait.label}</span>
+                      <span className="rc-trait-value">{trait.value}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rc-bars" role="group" aria-label={t.quizScoresLabel}>
+                {BAR_ORDER.map((key) => {
+                  const score = result.scores[key] ?? 0;
+                  const top = Math.max(...BAR_ORDER.map((k) => result.scores[k] ?? 0), 1);
+                  return (
+                    <div
+                      className={key === result.tier.key ? "rc-bar is-top" : "rc-bar"}
+                      key={key}
+                      data-score={score}
+                    >
+                      <span className="rc-bar-label">{TIER_BY_KEY[key].name}</span>
+                      <span className="rc-bar-track">
+                        <span
+                          className="rc-bar-fill"
+                          style={{ width: `${Math.round((score / top) * 100)}%` }}
+                        />
+                      </span>
+                      <span className="rc-bar-value">{score}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        
+          <div className="rc-review" role="group" aria-label={t.quizReviewLabel}>
+            <p className="rc-review-label">{t.quizReviewLabel}</p>
+            <div className="rc-review-dots">
+              {QUESTIONS.map((question, questionIndex) => {
+                const chosen = answers[questionIndex];
+                const chosenLabel = chosen == null ? t.quizReviewNone : question.options[chosen].label;
+                return (
+                  <button
+                    key={questionIndex}
+                    type="button"
+                    className="rc-review-dot"
+                    data-option
+                    data-option-index={chosen ?? undefined}
+                    data-question-index={questionIndex}
+                    onClick={() => review(questionIndex)}
+                    aria-label={formatMessage(t.quizReviewAria, { n: questionIndex + 1, answer: chosenLabel })}
+                  >
+                    {formatMessage(t.quizReviewDot, { n: questionIndex + 1 })}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       ) : null}

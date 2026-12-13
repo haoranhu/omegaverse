@@ -6,8 +6,8 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { ContentSections, FaqList, type LooseSection } from "./PageSections";
 import { renderCopy } from "./CopyText";
 
-// 法务与说明页：一列长文，先给这一页的立场（h1 与导语），再按 content 里的
-// 小节顺序逐条说，最后回到测试本身。四页共用同一套排版，各自渲染自己的文案。
+// 法务与说明页：页头给出这一页的立场（h1 与导语）和一页的目录，
+// 小节按 content 里的顺序逐条说，最后回到测验本身。四页共用这套排版。
 
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
 
@@ -19,13 +19,26 @@ function LongformPage({ route, content, config }: PageProps) {
   return (
     <>
       <SiteHeader route={route} config={config} />
-      <main id="main" className="ss-main">
+      <main id="main" className="ss-main ss-doc">
         <section className="ss-page-head" aria-labelledby="page-title">
           <div className="ss-page-head-inner">
             <h1 id="page-title" className="ss-page-title">
               {content.h1}
             </h1>
             {content.heroText ? <p className="ss-page-lede">{renderCopy(content.heroText)}</p> : null}
+            {sections.length ? (
+              <nav aria-label={t.docIndexLabel}>
+                <ul className="ss-doc-index">
+                  {sections.map((section, index) => (
+                    <li key={section.id || `section-${index + 1}`}>
+                      <a className="ss-doc-index-link" href={`#${section.id || `section-${index + 1}`}`}>
+                        {renderCopy(section.title || t.docIndexLabel)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
           </div>
         </section>
 
@@ -35,7 +48,7 @@ function LongformPage({ route, content, config }: PageProps) {
           <section id="faq" className="ss-section" aria-labelledby="faq-heading">
             <div className="ss-section-inner">
               <h2 id="faq-heading" className="ss-section-title">
-                常见问题
+                {t.faqHeading}
               </h2>
               <FaqList items={faq} />
             </div>
@@ -45,10 +58,10 @@ function LongformPage({ route, content, config }: PageProps) {
         <section className="ss-closing" aria-labelledby="closing-heading">
           <div className="ss-closing-inner">
             <h2 id="closing-heading" className="ss-closing-title">
-              读完了，回测验里用一次
+              {t.closingTitleBack}
             </h2>
-            <p className="ss-closing-line">二十道题在这台设备上算完，答案不出门。</p>
-            <Link href="/#tool" className="ss-primary ss-closing-action">
+            <p className="ss-closing-line">{t.closingLineBack}</p>
+            <Link href="/#abo-quiz" className="ss-primary ss-closing-action">
               {t.backToTool}
             </Link>
           </div>

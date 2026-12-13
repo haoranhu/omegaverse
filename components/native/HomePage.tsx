@@ -4,7 +4,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { ContentSections, FaqList, type LooseSection } from "./PageSections";
-import { QuizTool } from "./QuizTool";
+import QuizTool from "./QuizTool";
 import { renderCopy } from "./CopyText";
 
 export function HomePage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
@@ -45,7 +45,7 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
               二十道题，一分钟，结果就在这张卡上
             </h2>
             <p className="ss-closing-line">不用登录，不用付款；同一份作答永远是同一个结果。</p>
-            <Link href="#tool" className="ss-primary ss-closing-action">
+            <Link href="#abo-quiz" className="ss-primary ss-closing-action">
               再做一遍测验
             </Link>
           </div>

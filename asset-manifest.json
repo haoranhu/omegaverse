@@ -2,12 +2,21 @@
   "available": [
     "/images/scenario-party.png",
     "/images/vision-manifest.json",
-    "/images/entities/plan-reader.svg",
-    "/images/entities/plan-author.svg",
-    "/images/entities/plan-pack.svg",
-    "/images/entities/cookie-quiz.svg",
-    "/images/entities/cookie-session.svg",
-    "/images/entities/cookie-checkout.svg"
+    "/images/entities/rank-enigma.svg",
+    "/images/entities/rank-alpha.svg",
+    "/images/entities/rank-delta.svg",
+    "/images/entities/rank-beta.svg",
+    "/images/entities/rank-gamma.svg",
+    "/images/entities/rank-omega.svg",
+    "/images/entities/rank-sigma.svg",
+    "/images/entities/free-quiz.svg",
+    "/images/entities/free-result.svg",
+    "/images/entities/free-profile.svg",
+    "/images/entities/free-card.svg",
+    "/images/entities/ls-progress.svg",
+    "/images/entities/ls-result.svg",
+    "/images/entities/ls-theme.svg",
+    "/images/entities/ls-none.svg"
   ],
   "missing": []
 }

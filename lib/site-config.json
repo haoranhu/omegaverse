@@ -6,947 +6,316 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Omegaverse测试：二十道题测出你的ABO等级",
-    "description": "Omegaverse测试：答二十道中文情境题，四分钟得到你的ABO等级、一句定义、三条特征、信息素气味与匹配对象。免费、不用登录，全部在浏览器里算完。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "首页",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "de2584ef8af5ff53c280a3cff0d84b1e417b0a8a1be69a6e48a56df4668b44d7",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:0d7f439b231402dddddc74ad2f0d94d6f7dfd9d1e51727a56926c4a85bdc3505",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系 Omegaverse测试：报错、纠错与建议",
-    "description": "结果看上去不对、页面出错、等级或气味说明写错、想加的题目和气味，都写进联系页的表单。写清题号、你选的那一项和期望的结果，我们才好查。",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "联系",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7236d4b65d2206c0cf954531c843b7ab2f565af95ed359eaf1770498d1a20a69",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9e88b680ba49f02e08b32ddb587e9f441e5e786ec68f9be422c3aa8bd854f1db",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "隐私说明：所有计算都在你的浏览器里完成",
-    "description": "Omegaverse测试的隐私说明：答案不上传、不建账号、不做跨站追踪，计分与结果卡导出都在你的浏览器里完成。本地存了什么、怎么清掉，一页说清。",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "隐私",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c983606bd878fa1d4b13c53ac31e7766b41fa1105bbbe0ece4e672a11e884ed7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:5ee9302ab66971f0f5497d2b470734cefb1b69a325307643f71b7aaed323c5a8",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Omegaverse测试定价：全部免费，没有付费墙",
-    "description": "Omegaverse测试完全免费：二十道题、七种等级结果、行为特征、信息素气味、匹配对象与结果卡导出，都不收费、不要注册，全部在你的浏览器里完成。",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "定价",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "fa20c10185c370bd4e611090304bfde0bca0f7611ea05cf00dc8c4cc555e7747",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:eb08eaf128a2bd0a1e948325542f66ce6359e6cac7387fd60fd52a6f58d31c79",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Omegaverse测试使用条款：免费娱乐测试的使用约定",
-    "description": "Omegaverse测试的使用条款：定位与用途、计分与同分处理方式、第三方作品与设定说明、独立性声明，以及本站不提供的几件事。",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "条款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9ff8f21a4143415df452b2b9423ec762ab2b38881fb4d9f52116f020620d7994",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:f6ea520acb137604c1ef51ca4a81e9c57924abafa78531ffd69d2d7b52ea05de",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Omegaverse测试 Cookie 与本地存储说明",
-    "description": "Omegaverse测试不投放广告、不做跨站追踪。这里说明浏览器里会保存哪些数据、各自用途，以及怎么一次性删掉。",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b63e7d55367c174cb7b691cbbdd12ce70da986ed53b0d660061d634477ea73ff",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:01aa24c8155d99ee54a8f77e5bedcac936dff44252be694ebc5fcfbb0e7aa458",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Omegaverse测试退款说明：本站不向访客收取任何费用",
-    "description": "Omegaverse测试没有结账、没有订阅、没有试用扣费，因此没有退款流程可走。这里说明为什么，以及遇到同名收费页面时该核对什么。",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "退款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "366c0557e18477a10367615d790ba1e074944548a292d8b4b9c24588561734f7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:0d2711a48af7b56809ba0c0b855f9a4d1a77c4b0dec30a3c860aa4d4168da7fc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Omegaverse测试：二十道题测出你的ABO等级",
+      "description": "Omegaverse测试：答二十道中文情境题，四分钟得到你的ABO等级、一句定义、三条特征、信息素气味与匹配对象。免费、不用登录，全部在浏览器里算完。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "首页",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "de2584ef8af5ff53c280a3cff0d84b1e417b0a8a1be69a6e48a56df4668b44d7",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:0d7f439b231402dddddc74ad2f0d94d6f7dfd9d1e51727a56926c4a85bdc3505",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系 Omegaverse测试：报错、纠错与建议",
+      "description": "结果看上去不对、页面出错、等级或气味说明写错、想加的题目和气味，都写进联系页的表单。写清题号、你选的那一项和期望的结果，我们才好查。",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "联系",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7236d4b65d2206c0cf954531c843b7ab2f565af95ed359eaf1770498d1a20a69",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9e88b680ba49f02e08b32ddb587e9f441e5e786ec68f9be422c3aa8bd854f1db",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "隐私说明：所有计算都在你的浏览器里完成",
+      "description": "Omegaverse测试的隐私说明：答案不上传、不建账号、不做跨站追踪，计分与结果卡导出都在你的浏览器里完成。本地存了什么、怎么清掉，一页说清。",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "隐私",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c983606bd878fa1d4b13c53ac31e7766b41fa1105bbbe0ece4e672a11e884ed7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5ee9302ab66971f0f5497d2b470734cefb1b69a325307643f71b7aaed323c5a8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Omegaverse测试定价：全部免费，没有付费墙",
+      "description": "Omegaverse测试完全免费：二十道题、七种等级结果、行为特征、信息素气味、匹配对象与结果卡导出，都不收费、不要注册，全部在你的浏览器里完成。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "定价",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "fa20c10185c370bd4e611090304bfde0bca0f7611ea05cf00dc8c4cc555e7747",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:eb08eaf128a2bd0a1e948325542f66ce6359e6cac7387fd60fd52a6f58d31c79",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Omegaverse测试使用条款：免费娱乐测试的使用约定",
+      "description": "Omegaverse测试的使用条款：定位与用途、计分与同分处理方式、第三方作品与设定说明、独立性声明，以及本站不提供的几件事。",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9ff8f21a4143415df452b2b9423ec762ab2b38881fb4d9f52116f020620d7994",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f6ea520acb137604c1ef51ca4a81e9c57924abafa78531ffd69d2d7b52ea05de",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Omegaverse测试 Cookie 与本地存储说明",
+      "description": "Omegaverse测试不投放广告、不做跨站追踪。这里说明浏览器里会保存哪些数据、各自用途，以及怎么一次性删掉。",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b63e7d55367c174cb7b691cbbdd12ce70da986ed53b0d660061d634477ea73ff",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:01aa24c8155d99ee54a8f77e5bedcac936dff44252be694ebc5fcfbb0e7aa458",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Omegaverse测试退款说明：本站不向访客收取任何费用",
+      "description": "Omegaverse测试没有结账、没有订阅、没有试用扣费，因此没有退款流程可走。这里说明为什么，以及遇到同名收费页面时该核对什么。",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "退款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "366c0557e18477a10367615d790ba1e074944548a292d8b4b9c24588561734f7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0d2711a48af7b56809ba0c0b855f9a4d1a77c4b0dec30a3c860aa4d4168da7fc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/dynamics/alpha/",
+      "contentKey": "dynamics-alpha",
+      "role": "guide",
+      "title": "Alpha 是什么：ABO 里的 Alpha 等级、行为特征与信息素",
+      "description": "Alpha 是什么？这一页讲清 ABO 设定里 Alpha 的等级含义、三个常见行为特征、信息素与匹配对象怎么搭配，还说明 Alpha 与 Delta、Enigma 的差别和三个常见误解，最后可以直接测一次自己的等级，看看自己落在哪一档。",
+      "index": true,
+      "navLabel": "Alpha 是什么",
+      "lastModified": "2026-12-13",
+      "canonical": "/dynamics/alpha/"
+    }
+  ],
   "nav": [
-  {
-    "label": "首页",
-    "href": "/"
-  },
-  {
-    "label": "定价",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "首页",
+      "href": "/"
+    },
+    {
+      "label": "Alpha 是什么",
+      "href": "/dynamics/alpha/"
+    },
+    {
+      "label": "定价",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#241a1e",
-  "surface": "#2f2228",
-  "text": "#f6eeea",
-  "accent": "#f4b7c3",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "单列内容线 + 一块工具面板：首屏只有一行标题与面板；工具之下按「怎么走到结果 / 结果里有哪几样 / 边界 / 问答」",
-  "navigationModel": "页眉三个链接（首页、定价、联系）成组靠右；页脚三组把七条路由全部列出，页脚是唯一的站点地图。",
-  "heroComposition": "首屏＝一行 H1 + 一整块玫瑰面板（题型两个按钮、实心主按钮、一行小字、下沿七级刻度）+ 面板下方一段说明；工具之上没",
-  "radiusFamily": "面板 18px、控件 12px、纸卡 8px：越靠近数据越小，同一元素在任何页同一圆角。",
-  "buttonGeometry": "主按钮通栏或至少 200px 宽、高 60px、圆角 12px、纯色填充无渐变无阴影；纸卡上的动作是同形状的墨色填充；次",
-  "surfaceTreatment": "面靠比底色浅一档的填充与 18px 圆角浮起，没有边框、没有静止阴影；结果卡是全站唯一的浅色面（纸）。",
-  "backgroundTexture": "无纹理：夜里的玫瑰墨本身就是地面，靠面板与纸卡两档明度分层次。",
-  "dataDisplay": "七级刻度是唯一的数据形状：答题前是七道空刻度，答完是七条真实分数条，正文里是同一顺序的七行对照表；数字一律等宽排列。",
-  "iconLanguage": "不用图标；等级用希腊字形（α β γ δ ω Ω Σ）作标记，与宋体同族，靠字形而不是线性图标区分七个等级。",
-  "sectionSequence": [
-    "h1"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "选项按下 120ms 变玫瑰底并下沉 1px，300ms 后进入下一题",
-    "结果出现时七条分数条自左向右长到实际分数，每档递延 60ms",
-    "结果卡 320ms 淡入并抬起 8px；prefers-reduced-motion 下全部立刻显示终态"
-  ],
-  "typeScale": 1.32,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 48,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#241a1e",
     "surface": "#2f2228",
     "text": "#f6eeea",
     "accent": "#f4b7c3",
-    "secondary": "#a9c3b4",
-    "gradient": {
-      "angle": 165,
-      "from": "#3d2d32",
-      "to": "#624950"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "单列内容线 + 一块工具面板：首屏只有一行标题与面板；工具之下按「怎么走到结果 / 结果里有哪几样 / 边界 / 问答」",
+    "navigationModel": "页眉三个链接（首页、定价、联系）成组靠右；页脚三组把七条路由全部列出，页脚是唯一的站点地图。",
+    "heroComposition": "首屏＝一行 H1 + 一整块玫瑰面板（题型两个按钮、实心主按钮、一行小字、下沿七级刻度）+ 面板下方一段说明；工具之上没",
+    "radiusFamily": "面板 18px、控件 12px、纸卡 8px：越靠近数据越小，同一元素在任何页同一圆角。",
+    "buttonGeometry": "主按钮通栏或至少 200px 宽、高 60px、圆角 12px、纯色填充无渐变无阴影；纸卡上的动作是同形状的墨色填充；次",
+    "surfaceTreatment": "面靠比底色浅一档的填充与 18px 圆角浮起，没有边框、没有静止阴影；结果卡是全站唯一的浅色面（纸）。",
+    "backgroundTexture": "无纹理：夜里的玫瑰墨本身就是地面，靠面板与纸卡两档明度分层次。",
+    "dataDisplay": "七级刻度是唯一的数据形状：答题前是七道空刻度，答完是七条真实分数条，正文里是同一顺序的七行对照表；数字一律等宽排列。",
+    "iconLanguage": "不用图标；等级用希腊字形（α β γ δ ω Ω Σ）作标记，与宋体同族，靠字形而不是线性图标区分七个等级。",
+    "sectionSequence": [
+      "h1"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "选项按下 120ms 变玫瑰底并下沉 1px，300ms 后进入下一题",
+      "结果出现时七条分数条自左向右长到实际分数，每档递延 60ms",
+      "结果卡 320ms 淡入并抬起 8px；prefers-reduced-motion 下全部立刻显示终态"
+    ],
+    "typeScale": 1.32,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#241a1e",
+      "surface": "#2f2228",
+      "text": "#f6eeea",
+      "accent": "#f4b7c3",
+      "secondary": "#a9c3b4",
+      "gradient": {
+        "angle": 165,
+        "from": "#3d2d32",
+        "to": "#624950"
+      },
+      "font": "\"Noto Sans SC\",\"PingFang SC\",system-ui,sans-serif",
+      "headingFont": "\"Noto Serif SC\",\"Songti SC\",serif"
     },
-    "font": "\"Noto Sans SC\",\"PingFang SC\",system-ui,sans-serif",
-    "headingFont": "\"Noto Serif SC\",\"Songti SC\",serif"
-  },
-  "variantDefaults": {
-    "hero": "首屏 hero 只有一行 H1（最多两行），紧贴上沿，没有眉题、没有徽章、没有图片",
-    "tool": "工具是一整块玫瑰面板，圆角 18px、无边框，内部只有一枚实心主按钮；选项是整行按钮",
-    "table": "七级刻度表：每行左侧是希腊字形与等级名，然后是位置与角色定位；不画横线，用一档深浅交替与留白分行"
-  },
-  "aestheticDirection": "夜间刻度卡——玫瑰墨的夜里，一张浅玫瑰纸卡把等级刻在同一把尺上",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.25
+    "variantDefaults": {
+      "hero": "首屏 hero 只有一行 H1（最多两行），紧贴上沿，没有眉题、没有徽章、没有图片",
+      "tool": "工具是一整块玫瑰面板，圆角 18px、无边框，内部只有一枚实心主按钮；选项是整行按钮",
+      "table": "七级刻度表：每行左侧是希腊字形与等级名，然后是位置与角色定位；不画横线，用一档深浅交替与留白分行"
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0.05,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "同一套答案，永远同一个等级。",
-    "lede": "二十道中文情境题，四分钟测出你或你笔下角色的等级、信息素与匹配对象。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "夜间刻度卡——玫瑰墨的夜里，一张浅玫瑰纸卡把等级刻在同一把尺上",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.25
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "一行 H1 贴住工具面板上沿，没有眉题、没有徽章、没有图片",
-                "emphasis": "lead",
-                "motion": "无动效，随页面加载出现"
-              },
-              {
-                "type": "tool",
-                "variant": "一整块玫瑰面板：题型两个按钮、一枚实心开始答题、一行小字、下沿一把七级刻度；答完同一块翻成浅玫瑰纸卡",
-                "capability": "abo-twenty-question-test",
-                "motion": "点选后选项下沉 120ms，300ms 后换到下一题；结果卡淡入并抬起 8px，刻度条依次长到实际分数"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-it-works"
-              },
-              {
-                "type": "steps",
-                "variant": "四步，序号与标题同字号，步骤之间靠留白分开",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "4:3 裁切的照片，图注紧贴图片下沿，不加深色蒙版",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "六张卡，无图标，标题与两行正文，靠色调一档区分",
-                "source": "result-explained"
-              },
-              {
-                "type": "table",
-                "variant": "七级刻度对照表：行内是等级、位置、角色定位，无竖线、无斑马纹",
-                "source": "result-explained",
-                "mobilePresentation": "cards"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "四张卡，安静一档的底色，标题即结论",
-                "source": "limits"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "faq",
-                "variant": "可折叠问答，一行一个问题，展开后正文限宽"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "actions",
-                "variant": "收束行：一句话加一个指向本页工具的动作",
-                "label": "开始答题",
-                "motion": "无"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0.05,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "h1 与一段导语，紧接着是站内留言表单",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-to-write-about"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "四张「可以写什么」卡，安静一档的底色",
-                  "source": "what-to-write-about"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "三步，序号与标题同字号",
-                  "source": "what-to-include"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "三张「帮不上」卡，边框不画，靠底色区分",
-                  "source": "what-we-cannot-help-with"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "同一套答案，永远同一个等级。",
+      "lede": "二十道中文情境题，四分钟测出你或你笔下角色的等级、信息素与匹配对象。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "h1 与一段总说明，没有价格卡片",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-free"
-                },
-                {
-                  "type": "table",
-                  "variant": "免费范围表：功能、在哪一页、要不要注册、限制，四列，无竖线",
-                  "source": "what-free",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "三张「本站不卖什么」卡",
-                  "source": "no-charges"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "why-free"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "no-billing"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "faq",
-                  "variant": "可折叠问答"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "收束行，动作指向首页工具",
-                  "label": "开始测试我的等级"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "h1 与一段导语",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "purpose"
-                },
-                {
-                  "type": "steps",
-                  "variant": "四步，序号与标题同字号",
-                  "source": "how-scored"
-                },
-                {
-                  "type": "prose",
-                  "source": "third-party"
-                },
-                {
-                  "type": "prose",
-                  "source": "independence"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "三张「本站不做」卡，竖排",
-                  "source": "not-do"
-                },
-                {
-                  "type": "prose",
-                  "source": "duties"
-                },
-                {
-                  "type": "prose",
-                  "source": "changes"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "faq",
-                  "variant": "可折叠问答"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "收束行，动作指向首页工具",
-                  "label": "先看看测试怎么算"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "h1 与一段导语",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-saved"
-                },
-                {
-                  "type": "table",
-                  "variant": "写入浏览器的数据表：名称、内容、用途、删除方式，四列，无竖线",
-                  "source": "what-saved",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "why"
-                },
-                {
-                  "type": "prose",
-                  "source": "delete"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "三张「不做的事」卡",
-                  "source": "no-tracking"
-                },
-                {
-                  "type": "prose",
-                  "source": "other-devices"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "faq",
-                  "variant": "可折叠问答"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "h1 与一段导语",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "cards",
-                  "variant": "三张「没有退款流程」卡",
-                  "source": "no-payment"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "if-charged"
-                },
-                {
-                  "type": "prose",
-                  "source": "future"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "三步核对，序号与标题同字号",
-                  "source": "verify"
-                },
-                {
-                  "type": "prose",
-                  "source": "tiers"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "faq",
-                  "variant": "可折叠问答"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "h1 与一段导语",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-happens-to-your-answers"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "local-storage-and-cookies"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "四张卡，安静一档的底色",
-                  "source": "ads-and-independence"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -1082,690 +451,1353 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一段导语，紧接着是站内留言表单",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-to-write-about"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "四张「可以写什么」卡，安静一档的底色",
+                    "source": "what-to-write-about"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "三步，序号与标题同字号",
+                    "source": "what-to-include"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三张「帮不上」卡，边框不画，靠底色区分",
+                    "source": "what-we-cannot-help-with"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一段总说明，没有价格卡片",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-free"
+                  },
+                  {
+                    "type": "table",
+                    "variant": "免费范围表：功能、在哪一页、要不要注册、限制，四列，无竖线",
+                    "source": "what-free",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三张「本站不卖什么」卡",
+                    "source": "no-charges"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "why-free"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "no-billing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "可折叠问答"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "收束行，动作指向首页工具",
+                    "label": "开始测试我的等级"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一段导语",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "purpose"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "四步，序号与标题同字号",
+                    "source": "how-scored"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "third-party"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "independence"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三张「本站不做」卡，竖排",
+                    "source": "not-do"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "duties"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "changes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "可折叠问答"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "收束行，动作指向首页工具",
+                    "label": "先看看测试怎么算"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一段导语",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-saved"
+                  },
+                  {
+                    "type": "table",
+                    "variant": "写入浏览器的数据表：名称、内容、用途、删除方式，四列，无竖线",
+                    "source": "what-saved",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "why"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "delete"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三张「不做的事」卡",
+                    "source": "no-tracking"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "other-devices"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "可折叠问答"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一段导语",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "三张「没有退款流程」卡",
+                    "source": "no-payment"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "if-charged"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "future"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "三步核对，序号与标题同字号",
+                    "source": "verify"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "tiers"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "可折叠问答"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一段导语",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-happens-to-your-answers"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "local-storage-and-cookies"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "四张卡，安静一档的底色",
+                    "source": "ads-and-independence"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "一行 H1 贴住工具面板上沿，没有眉题、没有徽章、没有图片",
+                    "emphasis": "lead",
+                    "motion": "无动效，随页面加载出现"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "一整块玫瑰面板：题型两个按钮、一枚实心开始答题、一行小字、下沿一把七级刻度；答完同一块翻成浅玫瑰纸卡",
+                    "capability": "abo-twenty-question-test",
+                    "motion": "点选后选项下沉 120ms，300ms 后换到下一题；结果卡淡入并抬起 8px，刻度条依次长到实际分数"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "四步，序号与标题同字号，步骤之间靠留白分开",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "4:3 裁切的照片，图注紧贴图片下沿，不加深色蒙版",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "六张卡，无图标，标题与两行正文，靠色调一档区分",
+                    "source": "result-explained"
+                  },
+                  {
+                    "type": "table",
+                    "variant": "七级刻度对照表：行内是等级、位置、角色定位，无竖线、无斑马纹",
+                    "source": "result-explained",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "四张卡，安静一档的底色，标题即结论",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "可折叠问答，一行一个问题，展开后正文限宽"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "收束行：一句话加一个指向本页工具的动作",
+                    "label": "开始答题",
+                    "motion": "无"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "abo-twenty-question-test",
-    "title": "二十道情境题 ABO 等级测试",
-    "jtbd": "访客选择「给自己测」或「给角色测」后依次回答二十道四选一的中文情境题，每题的选择给七个等级加权加分，答完取总分最高的等级（同分按固定次序并列处理），输出等级名、一句定义、三条行为特征、信息素气味、匹配对象与各维度分数条，并可在浏览器内导出为 PNG 结果卡。",
-    "inputs": [
-      {
-        "id": "mode",
-        "kind": "select",
-        "label": "给自己测还是给角色测",
-        "required": true,
-        "options": [
-          {
-            "value": "self",
-            "label": "给自己测"
-          },
-          {
-            "value": "character",
-            "label": "给角色测"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "结果卡",
-      "description": "同一块工具面板内翻出的一张浅玫瑰纸卡，依次是：大号希腊字形与等级名（如 Alpha · 天生的领队）、第 N / 7 级、一句定义、三条行为特征、信息素气味与匹配对象、动作行（导出 PNG / 重新测一次）、底部七条分数条（七个等级按 Enigma、Alpha、Delta、Beta、Gamma、Omega、Sigma 的固定次序排列，条上标出得分），卡上一行小字写明本次作答二十题。计分：每题四个选"
-    },
-    "acceptance": [
-      {
-        "id": "self-alpha-run",
-        "given": {
-          "mode": "self"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Alpha"
-          },
-          {
-            "kind": "contains",
-            "value": "信息素"
-          },
-          {
-            "kind": "contains",
-            "value": "匹配对象"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "[data-mode=self]"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 0
-          },
-          {
-            "do": "download",
-            "target": "导出 PNG",
-            "type": "png"
-          }
-        ]
+    {
+      "id": "abo-twenty-question-test",
+      "title": "二十道情境题 ABO 等级测试",
+      "jtbd": "访客选择「给自己测」或「给角色测」后依次回答二十道四选一的中文情境题，每题的选择给七个等级加权加分，答完取总分最高的等级（同分按固定次序并列处理），输出等级名、一句定义、三条行为特征、信息素气味、匹配对象与各维度分数条，并可在浏览器内导出为 PNG 结果卡。",
+      "inputs": [
+        {
+          "id": "mode",
+          "kind": "select",
+          "label": "给自己测还是给角色测",
+          "required": true,
+          "options": [
+            {
+              "value": "self",
+              "label": "给自己测"
+            },
+            {
+              "value": "character",
+              "label": "给角色测"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "结果卡",
+        "description": "同一块工具面板内翻出的一张浅玫瑰纸卡，依次是：大号希腊字形与等级名（如 Alpha · 天生的领队）、第 N / 7 级、一句定义、三条行为特征、信息素气味与匹配对象、动作行（导出 PNG / 重新测一次）、底部七条分数条（七个等级按 Enigma、Alpha、Delta、Beta、Gamma、Omega、Sigma 的固定次序排列，条上标出得分），卡上一行小字写明本次作答二十题。计分：每题四个选"
       },
-      {
-        "id": "self-beta-run",
-        "given": {
-          "mode": "self"
+      "acceptance": [
+        {
+          "id": "self-alpha-run",
+          "given": {
+            "mode": "self"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Alpha"
+            },
+            {
+              "kind": "contains",
+              "value": "信息素"
+            },
+            {
+              "kind": "contains",
+              "value": "匹配对象"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-mode=self]"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 0
+            },
+            {
+              "do": "download",
+              "target": "导出 PNG",
+              "type": "png"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Beta"
+        {
+          "id": "self-beta-run",
+          "given": {
+            "mode": "self"
           },
-          {
-            "kind": "contains",
-            "value": "信息素"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "[data-mode=self]"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-option]",
-            "nth": 1
-          }
-        ]
-      },
-      {
-        "id": "start-shows-first-question",
-        "given": {
-          "mode": "character"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Beta"
+            },
+            {
+              "kind": "contains",
+              "value": "信息素"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-mode=self]"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-option]",
+              "nth": 1
+            }
+          ]
         },
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "[data-mode=character]"
+        {
+          "id": "start-shows-first-question",
+          "given": {
+            "mode": "character"
           },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-option]",
-            "min": 4
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-progress]",
-            "contains": "1"
-          }
-        ]
-      }
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-mode=character]"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-option]",
+              "min": 4
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-progress]",
+              "contains": "1"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "二十道题的选项、加权、同分判定与结果卡 PNG 生成全部在访客自己的浏览器里完成，答案不上传、不写 Cookie；答题进度只临时保存在本机，用于刷新后接着答。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "访客选择「给自己测」或「给角色测」后依次回答二十道四选一的中文情境题，每题的选择给七个等级加权加分，答完取总分最高的等级（同分按固定次序并列处理），输出等级名、一句定义、三条行为特征、信息素气味、匹配对象与各维度分数条，并可在浏览器内导出为 PNG 结果卡。"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "二十道题的选项、加权、同分判定与结果卡 PNG 生成全部在访客自己的浏览器里完成，答案不上传、不写 Cookie；答题进度只临时保存在本机，用于刷新后接着答。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["访客选择「给自己测」或「给角色测」后依次回答二十道四选一的中文情境题，每题的选择给七个等级加权加分，答完取总分最高的等级（同分按固定次序并列处理），输出等级名、一句定义、三条行为特征、信息素气味、匹配对象与各维度分数条，并可在浏览器内导出为 PNG 结果卡。"],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "f6305025bdaa33e9d17b8e8da7b14c2975ebd1dc223f7bc3a64b871febb5b84f",
   "assetPlan": [
-  {
-    "path": "/images/scenario-party.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/10578433/pexels-photo-10578433.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/group-of-young-people-at-a-party-drinking-from-red-plastic-cups-10578433/",
-    "license": "pexels-license",
-    "attribution": "cottonbro studio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "裁成 4:3 横向，贴在「二十道题怎么走到结果」正文右侧、与步骤列表顶端齐平；四周留出面板宽度的一档内边距，不加深色蒙版、不画套框，图注用比正文小一号的字紧贴图片下沿，卡片圆角 8px 与结果卡同一档。",
-    "shape": "4:3 横向裁切，圆角 8px"
-  },
-  {
-    "path": "/images/entities/rank-enigma.svg",
-    "subject": "Enigma",
-    "purpose": "",
-    "alt": "Enigma",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rank-enigma",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rank-alpha.svg",
-    "subject": "Alpha",
-    "purpose": "",
-    "alt": "Alpha",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rank-alpha",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rank-delta.svg",
-    "subject": "Delta",
-    "purpose": "",
-    "alt": "Delta",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rank-delta",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rank-beta.svg",
-    "subject": "Beta",
-    "purpose": "",
-    "alt": "Beta",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rank-beta",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rank-gamma.svg",
-    "subject": "Gamma",
-    "purpose": "",
-    "alt": "Gamma",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rank-gamma",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rank-omega.svg",
-    "subject": "Omega",
-    "purpose": "",
-    "alt": "Omega",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rank-omega",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rank-sigma.svg",
-    "subject": "Sigma",
-    "purpose": "",
-    "alt": "Sigma",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rank-sigma",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free-quiz.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "free-quiz",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free-result.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "free-result",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free-profile.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "free-profile",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free-card.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "free-card",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ls-progress.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ls-progress",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ls-result.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ls-result",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ls-theme.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ls-theme",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ls-none.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ls-none",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/scenario-party.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/10578433/pexels-photo-10578433.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/group-of-young-people-at-a-party-drinking-from-red-plastic-cups-10578433/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "裁成 4:3 横向，贴在「二十道题怎么走到结果」正文右侧、与步骤列表顶端齐平；四周留出面板宽度的一档内边距，不加深色蒙版、不画套框，图注用比正文小一号的字紧贴图片下沿，卡片圆角 8px 与结果卡同一档。",
+      "shape": "4:3 横向裁切，圆角 8px"
+    },
+    {
+      "path": "/images/entities/rank-enigma.svg",
+      "subject": "Enigma",
+      "purpose": "",
+      "alt": "Enigma",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rank-enigma",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rank-alpha.svg",
+      "subject": "Alpha",
+      "purpose": "",
+      "alt": "Alpha",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rank-alpha",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rank-delta.svg",
+      "subject": "Delta",
+      "purpose": "",
+      "alt": "Delta",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rank-delta",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rank-beta.svg",
+      "subject": "Beta",
+      "purpose": "",
+      "alt": "Beta",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rank-beta",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rank-gamma.svg",
+      "subject": "Gamma",
+      "purpose": "",
+      "alt": "Gamma",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rank-gamma",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rank-omega.svg",
+      "subject": "Omega",
+      "purpose": "",
+      "alt": "Omega",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rank-omega",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rank-sigma.svg",
+      "subject": "Sigma",
+      "purpose": "",
+      "alt": "Sigma",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rank-sigma",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free-quiz.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-quiz",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free-result.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-result",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free-profile.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-profile",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free-card.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-card",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ls-progress.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ls-progress",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ls-result.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ls-result",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ls-theme.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ls-theme",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ls-none.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ls-none",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#241A1E;--surface:#2F2228;--surface-alt:#3A2A31;--text:#F6EEEA;--muted:#D9C4C2;--accent:#F4B7C3;--on-accent:#2B1119;--secondary:#A9C3B4;--line:#7C5563;--paper:#F7E9E6;--paper-ink:#2A161C;--paper-soft:#6B4A52;--paper-line:#DFC7C8;--radius:12px;--radius-panel:18px;--radius-card:8px;--font-heading:\"Noto Serif SC\",\"Songti SC\",serif;--font-body:\"Noto Sans SC\",\"PingFang SC\",system-ui,sans-serif;--ease:cubic-bezier(0.3,0,0.2,1)}\nhtml{background:var(--background);color:var(--text)}\nbody{font-family:var(--font-body);font-size:17px;line-height:1.85;color:var(--text);background:var(--background)}\nh1,h2,h3{font-family:var(--font-heading);font-weight:600;letter-spacing:0;line-height:1.35;text-transform:none}\nh1{font-size:clamp(1.4rem,1.1rem + 1.1vw,2rem)}\n.ss-header{background:#1D1418;color:var(--text)}\n.ss-brand{font-family:var(--font-heading);color:var(--text)}\n.ss-brand-mark{color:var(--accent)}\n.ss-nav a{color:var(--muted);text-decoration:none}\n.ss-nav a:hover{color:var(--text)}\n.ss-nav a:focus-visible{outline:3px solid var(--secondary);outline-offset:4px;border-radius:6px}\n.ladder{display:flex;flex-wrap:wrap;gap:0;margin-top:1.1rem;border-radius:10px;overflow:hidden}\n.ladder-step{flex:1 1 12%;min-width:3.6rem;padding:.5rem .4rem .6rem;background:var(--surface-alt);border-right:1px solid rgba(246,238,234,.10)}\n.ladder-step:last-child{border-right:0}\n.ladder-tick{display:block;height:3px;background:rgba(246,238,234,.30);border-radius:2px;margin-bottom:.45rem}\n.ladder-name{display:block;font-family:var(--font-heading);font-size:.82rem;color:var(--muted);line-height:1.3}\n.ladder-step.is-lit .ladder-tick{background:var(--accent);height:6px}\n.ladder-step.is-lit .ladder-name{color:var(--text)}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);min-height:60px;padding:.9rem 2rem;font-family:var(--font-body);font-size:1.08rem;font-weight:600;transition:background-color 120ms var(--ease),transform 120ms var(--ease)}\n.ss-primary:hover{background:#F8CBD4}\n.ss-primary:active{background:#DE93A4;transform:translateY(1px)}\n.ss-primary:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}\n.ss-primary[aria-disabled=\"true\"]{background:#6B4A52;color:#F1E2E2;cursor:not-allowed}\n.ss-secondary{background:var(--surface-alt);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);min-height:52px;padding:.7rem 1.4rem;font-family:var(--font-body);font-size:1rem}\n.ss-secondary:hover{background:#45323A;border-color:var(--accent)}\n.ss-secondary:active{background:#2A1C22;transform:translateY(1px)}\n.ss-secondary:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}\n.ss-mode{display:flex;gap:.6rem}\n.ss-mode button{flex:1 1 0;min-height:56px;background:var(--surface-alt);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);font-family:var(--font-body);font-size:1rem;transition:background-color 120ms var(--ease),border-color 120ms var(--ease)}\n.ss-mode button:hover{background:#45323A;border-color:var(--accent)}\n.ss-mode button[aria-pressed=\"true\"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}\n.ss-mode button:active{transform:translateY(1px)}\n.ss-mode button:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}\n.ss-option{display:block;width:100%;text-align:left;background:var(--surface-alt);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);min-height:60px;padding:.85rem 1.1rem;font-family:var(--font-body);font-size:1rem;line-height:1.6;transition:background-color 120ms var(--ease),border-color 120ms var(--ease),transform 120ms var(--ease)}\n.ss-option:hover{background:#45323A;border-color:var(--accent)}\n.ss-option:active,.ss-option[aria-pressed=\"true\"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:translateY(1px)}\n.ss-option:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}\n.ss-progress{background:rgba(246,238,234,.16);border-radius:999px;height:8px;overflow:hidden}\n.ss-progress-fill{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width 240ms var(--ease)}\n.ss-quiet{background:transparent;color:var(--muted);border:0;text-decoration:underline;min-height:44px;padding:.4rem .2rem;font-family:var(--font-body);font-size:.95rem}\n.ss-quiet:hover{color:var(--text)}\n.ss-quiet:active{color:var(--accent)}\n.ss-quiet:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}\n.result-card{background:var(--paper);color:var(--paper-ink);border-radius:var(--radius-card);padding:1.6rem}\n.result-glyph{font-family:var(--font-heading);font-size:3.2rem;line-height:1;color:#8C4A5F}\n.result-tier{font-size:.82rem;color:var(--paper-soft);border:1px solid var(--paper-line);border-radius:999px;padding:.15rem .6rem}\n.result-def,.result-meta{color:var(--paper-soft)}\n.scent-tag{background:#EEDADC;color:#6B3B49;border-radius:999px;padding:.15rem .7rem;font-size:.9rem}\n.bar-row{display:grid;grid-template-columns:4.6em 7.4em 1fr;gap:.7rem;align-items:center;font-size:.85rem}\n.bar-track{background:#E4CFD0;border-radius:999px;height:9px;overflow:hidden}\n.bar-fill{display:block;height:100%;background:#8C4A5F;border-radius:999px;transform-origin:left center;animation:bar-grow 420ms var(--ease) both}\n.card-action{background:var(--paper-ink);color:var(--paper);border:0;border-radius:var(--radius);min-height:52px;padding:.75rem 1.5rem;font-family:var(--font-body);font-size:1rem;font-weight:600}\n.card-action:hover{background:#43262F}\n.card-action:active{background:#150A0E;transform:translateY(1px)}\n.card-action:focus-visible{outline:3px solid #6B3B49;outline-offset:3px}\n.card-quiet{background:transparent;color:var(--paper-soft);border:0;text-decoration:underline;min-height:44px;font-family:var(--font-body);font-size:.95rem}\n.card-quiet:hover{color:var(--paper-ink)}\n.card-quiet:active{color:#8C4A5F}\n.card-quiet:focus-visible{outline:3px solid #6B3B49;outline-offset:3px}\n.ss-section{background:transparent}\n.card{background:var(--surface);border-radius:var(--radius-panel);padding:1.2rem 1.3rem}\n.faq-item summary{cursor:pointer;min-height:52px;padding:.6rem 0;font-family:var(--font-heading);font-size:1.02rem}\n.faq-item summary:hover{color:var(--accent)}\n.faq-item summary:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}\n.faq-item[open] summary{color:var(--accent)}\n.rank-table th{color:var(--muted);font-weight:500;font-size:.86rem}\n.rank-table td,.rank-table th{background:transparent;padding:.7rem .6rem;text-align:left}\n.rank-table tr:nth-child(even) td{background:rgba(246,238,234,.045)}\n@keyframes bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}\n@keyframes card-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n.result-card{animation:card-in 320ms var(--ease) both}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "abo-twenty-question-test"
+    "executableCapabilityIds": [
+      "abo-twenty-question-test"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"],
   "ogImage": "/images/scenario-party.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "测验",
-    "links": [
-      {
-        "label": "首页 · 开始答题",
-        "href": "/"
-      },
-      {
-        "label": "定价说明",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "说明",
-    "links": [
-      {
-        "label": "隐私说明",
-        "href": "/privacy/"
-      },
-      {
-        "label": "使用条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie 与本地存储",
-        "href": "/cookies/"
-      },
-      {
-        "label": "退款说明",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "联系",
-    "links": [
-      {
-        "label": "联系我们",
-        "href": "/contact/"
-      }
-    ]
-  }
-],
+    {
+      "title": "测验",
+      "links": [
+        {
+          "label": "首页 · 开始答题",
+          "href": "/"
+        },
+        {
+          "label": "定价说明",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "说明",
+      "links": [
+        {
+          "label": "Alpha 是什么",
+          "href": "/dynamics/alpha/"
+        },
+        {
+          "label": "隐私说明",
+          "href": "/privacy/"
+        },
+        {
+          "label": "使用条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie 与本地存储",
+          "href": "/cookies/"
+        },
+        {
+          "label": "退款说明",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "联系",
+      "links": [
+        {
+          "label": "联系我们",
+          "href": "/contact/"
+        }
+      ]
+    }
+  ],
   "footerNote": "Omegaverse测试 是一个独立运营的免费小站，与任何作者、出版方或同人平台都没有隶属、合作或背书关系；结果只是同人设定里的归类，不是心理或医学评估，全站免费、没有账号也没有付费墙。"
 }

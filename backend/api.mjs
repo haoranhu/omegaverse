@@ -528,6 +528,17 @@ async function portal(request, env) {
   return new Response(null, { status: 302, headers: { Location: result.body.url, "cache-control": "no-store" } });
 }
 
+async function siteStats(request, env) {
+  if (!env.DB) return json({ ok: true, results7d: 0, windowDays: 7, available: false });
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const row = await env.DB.prepare(
+    "select count(*) as n from shipsite_events where name = 'task_complete' and created_at >= ?",
+  )
+    .bind(since)
+    .first();
+  return json({ ok: true, results7d: Number(row?.n || 0), windowDays: 7, available: true });
+}
+
 // ---------- router ----------
 
 export async function handleApi(request, env) {
@@ -562,6 +573,7 @@ export async function handleApi(request, env) {
     if (path === "/api/_site/contact" && (method === "POST" || path === "/api/contact")) return contact(request, env);
     if (path === "/api/contact" && method === "POST") return contact(request, env);
     if (path === "/api/_site/events" && method === "POST") return events(request, env);
+    if (path === "/api/stats" && method === "GET") return siteStats(request, env);
     if (path === "/api/pay/plan" && method === "GET") {
       const user = await currentUser(request, env);
       const state = await planState(env, user);

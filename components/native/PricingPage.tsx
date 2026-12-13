@@ -5,6 +5,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { ContentSections, FaqList, type LooseSection } from "./PageSections";
 import { renderCopy } from "./CopyText";
+import { ResultsCount } from "./ResultsCount";
 
 // 价格页：访客只想知道“要花多少钱”。回答放在第一屏：h1、一句导语，然后一张
 // 写着 $0 的票据——本站只有一档，就是免费，所以没有档位对照、没有结账按钮。
@@ -36,6 +37,10 @@ export function PricingPage({ route, content, config }: { route: Route; content:
                 {t.priceCta}
               </Link>
               <p className="ss-price-note">{t.priceNote}</p>
+              <p className="ss-price-note">
+                {t.priceTrustLine} <Link href="/refund/">{t.priceRefundLink}</Link>
+              </p>
+              <ResultsCount t={t} />
             </div>
           </div>
         </section>

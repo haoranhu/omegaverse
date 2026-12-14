@@ -46,7 +46,7 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
             </h2>
             <p className="ss-closing-line">不用登录，不用付款；同一份作答永远是同一个结果。</p>
             <Link href="#abo-quiz" className="ss-primary ss-closing-action">
-              再做一遍测验
+              开始答题
             </Link>
           </div>
         </section>

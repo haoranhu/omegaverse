@@ -19,7 +19,124 @@
     {
       "id": "role-and-rank",
       "title": "角色定位与七等级中的位置",
-      "body": "在常见 ABO 写法里，Alpha 往往被放在关系线的主动位置，承担推动情节与保护的一侧；这是故事里的角色定位，不是对真人性格的判定。本站的七等级包括 Enigma、Alpha、Delta、Beta、Gamma、Omega、Sigma，Alpha 是其中一档。等级总表采用同一口径：每行给出名称、角色定位与在本题库中的设计占比，并注明占比不是人群统计。"
+      "body": "在常见 ABO 写法里，Alpha 往往被放在关系线的主动位置，承担推动情节与保护的一侧；这是故事里的角色定位，不是对真人性格的判定。本站的七等级包括 Enigma、Alpha、Delta、Beta、Gamma、Omega、Sigma，Alpha 是其中一档。等级总表采用同一口径：每行给出等级名、位置、常见角色定位与出处；这些只是同人里的常见写法，不是人群统计。",
+      "table": {
+        "caption": "七个等级的常用写法（按同人常见排序，作者们写法不一）",
+        "columns": [
+          "等级",
+          "位置",
+          "常见角色定位",
+          "出处"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Enigma",
+              "第 0 位",
+              "稀有、难读，在现代同人用法里排在 Alpha 之上",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-enigma",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Alpha",
+              "第 1 位",
+              "天生的领队，护群、拿主意，出事时也被先怪罪",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-alpha",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Delta",
+              "第 2 位",
+              "领地意识强的二把手，照着计划执行的那一个",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-delta",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Beta",
+              "第 3 位",
+              "稳稳的中间层，调停者，情绪平稳、被广泛信任",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-beta",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Gamma",
+              "第 4 位",
+              "温和、偏向 Omega 的那一类",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-gamma",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Omega",
+              "第 5 位",
+              "情感中心，筑巢的人，记得住每个人喜欢什么",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-omega",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          },
+          {
+            "cells": [
+              "Sigma",
+              "旁支（挨着 Omega）",
+              "独立强势的 Omega，不为谁筑巢，会和 Alpha 正面顶",
+              "theomegaversequiz.com"
+            ],
+            "status": "working",
+            "recordKey": "rank-sigma",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://theomegaversequiz.com/omegaverse-hierarchy"
+          }
+        ],
+        "lastCheckedAt": "2026-12-13"
+      }
     },
     {
       "id": "traits",
@@ -93,6 +210,22 @@
     {
       "question": "可以拿这套题给小说角色定级吗？",
       "answer": "可以。作答时按角色的反应选，不必按你自己的反应选；同一套题既用来测自己，也用来给角色定级。"
+    },
+    {
+      "question": "ABO 里的 Alpha 到底指什么？",
+      "answer": "在同人设定里，Alpha 排在第 1 位，是天然的领队：护着群体、替大家拿主意，出了事也最先被怪罪。常见变体有软 Alpha 和独行 Alpha。它是虚构设定里的角色类型，不是对真实性格或健康的判断。参考[这份公开的等级对照表](https://theomegaversequiz.com/omegaverse-hierarchy)。"
+    },
+    {
+      "question": "Alpha 和 Omega 在设定里怎么配对？",
+      "answer": "同人里最常见的写法是 Omega 与 Alpha 配成一对：一方筑巢、感受强烈，一方护群、负责拿主意。也有把 Beta 写成稳定中间地带、或者故意写反套路的作品；本站的结果卡只写出最常见的搭配，不改你喜欢的圈子。"
+    },
+    {
+      "question": "信息素和匹配对象是什么关系？",
+      "answer": "信息素是每个等级配的一种气味写法，同人里常用来写吸引力；匹配对象是常见被写成一对的等级。两者都是写法约定，不是对你的恋爱建议。"
+    },
+    {
+      "question": "气味是怎么定下来的？",
+      "answer": "每个等级在结果卡上对应一种固定的气味写法，不随答题内容随机变化。这样两个人拿到同一个等级时，气味也一样，比对起来不会各说各话。"
     }
   ]
 }

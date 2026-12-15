@@ -61,13 +61,19 @@ p:last-child{margin-bottom:0}
 
 /* ---- sections ---- */
 .ss-section{background:var(--background);padding:var(--space-5) 0}
-.ss-section-inner{width:min(var(--page-max),100% - 2*var(--gutter));margin:0 auto;display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);column-gap:2.8rem;row-gap:1rem;align-items:start}
-.ss-section-title{grid-column:1;font-size:1.32rem;margin:0}
-.ss-section-inner > *:not(.ss-section-title){grid-column:2}
-.ss-section-inner > .ss-plans{grid-column:1 / -1;margin-top:1.2rem}
+.ss-section-inner{width:min(var(--page-max),100% - 2*var(--gutter));margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);row-gap:1rem;align-items:start}
+.ss-section-title{grid-column:1 / -1;font-size:1.32rem;margin:0}
+.ss-section-inner > *{grid-column:1 / -1}
+.ss-section-inner > .ss-plans{margin-top:1.2rem}
+@media (min-width:900px){
+  .ss-section-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:2.4rem}
+  .ss-section-split > .ss-steps{grid-column:1}
+  .ss-section-split > .ss-figure{grid-column:2;margin-top:0;max-width:none;align-self:start}
+}
 .ss-prose{max-width:66ch;color:var(--text)}
 .ss-prose p{margin:0 0 .9rem}
-.ss-items{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;max-width:70ch}
+.ss-items{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
+@media (min-width:900px){.ss-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ss-item{background:var(--surface);border-radius:var(--radius-card);padding:1.05rem 1.15rem}
 .ss-item-title{font-size:1.02rem;margin:0 0 .3rem;font-family:var(--font-body);font-weight:600;color:var(--text)}
 .ss-item p{margin:0;color:var(--muted)}
@@ -88,7 +94,8 @@ p:last-child{margin-bottom:0}
 .ss-figure figcaption{margin-top:.6rem;color:var(--muted);font-size:.9rem}
 
 /* ---- FAQ ---- */
-.ss-faq{grid-column:2;display:grid;gap:.6rem;max-width:70ch}
+.ss-faq{grid-column:1 / -1;display:grid;gap:.6rem}
+@media (min-width:900px){.ss-faq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 .ss-faq-item{background:var(--surface);border-radius:var(--radius-card);padding:.15rem 1rem}
 .ss-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;padding:.85rem 0;font-weight:600;cursor:pointer;list-style:none}
 .ss-faq-item summary::-webkit-details-marker{display:none}

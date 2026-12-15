@@ -38,7 +38,11 @@ export function ContentSections({ sections, showImages = true }: { sections?: Lo
         const headingId = `${id}-heading`;
         return (
           <section key={id} id={id} className="ss-section" aria-labelledby={headingId}>
-            <div className="ss-section-inner">
+            <div
+              className={
+                section.steps?.length && section.image?.src && showImages ? "ss-section-inner ss-section-split" : "ss-section-inner"
+              }
+            >
               {section.title ? (
                 <h2 id={headingId} className="ss-section-title">
                   {renderCopy(section.title)}

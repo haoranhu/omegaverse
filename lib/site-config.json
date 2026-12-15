@@ -223,12 +223,27 @@
       "navLabel": "Alpha 是什么",
       "lastModified": "2026-12-13",
       "canonical": "/dynamics/alpha/"
+    },
+    {
+      "path": "/guide/what-is-omegaverse/",
+      "contentKey": "guide-what-is-omegaverse",
+      "role": "guide",
+      "title": "omegaverse 是什么：ABO 设定入门与七等级总表",
+      "description": "omegaverse（ABO）是同人小说里的虚构设定，不是现实理论。一篇讲清 Alpha、Beta、Omega 与七个等级的常见写法、信息素的位置，以及本站二十题测验的结果能说明什么、不能说明什么。",
+      "index": true,
+      "navLabel": "什么是 Omegaverse",
+      "lastModified": "2026-12-15",
+      "canonical": "/guide/what-is-omegaverse/"
     }
   ],
   "nav": [
     {
       "label": "首页",
       "href": "/"
+    },
+    {
+      "label": "什么是 Omegaverse",
+      "href": "/guide/what-is-omegaverse/"
     },
     {
       "label": "Alpha 是什么",
@@ -1767,6 +1782,10 @@
     {
       "title": "说明",
       "links": [
+        {
+          "label": "什么是 Omegaverse",
+          "href": "/guide/what-is-omegaverse/"
+        },
         {
           "label": "Alpha 是什么",
           "href": "/dynamics/alpha/"
